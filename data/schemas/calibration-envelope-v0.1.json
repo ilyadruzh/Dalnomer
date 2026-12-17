@@ -4,33 +4,176 @@
   "title": "Calibration envelope v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["calibration_version", "method", "applicability", "parameter_covariance_uri", "uncertainty_model_uri", "calibration_set_hash", "check_set_hash", "status"],
+  "required": [
+    "calibration_version",
+    "method",
+    "applicability",
+    "parameter_covariance_uri",
+    "uncertainty_model_uri",
+    "calibration_set_hash",
+    "check_set_hash",
+    "status"
+  ],
   "properties": {
-    "calibration_version": {"type": "string", "minLength": 1},
-    "method": {"enum": ["MULTI_FREQUENCY_PHASE", "PULSED_TOF", "COTS_MODULE", "OTHER"]},
+    "calibration_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "enum": [
+        "MULTI_FREQUENCY_PHASE",
+        "PULSED_TOF",
+        "COTS_MODULE",
+        "OTHER"
+      ]
+    },
     "applicability": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["range_m", "amplitude_unit", "temperature_c", "supply_v", "incidence_angle_rad", "surface_ids"],
+      "required": [
+        "range_m",
+        "amplitude_unit",
+        "temperature_c",
+        "supply_v",
+        "incidence_angle_rad",
+        "surface_ids"
+      ],
       "properties": {
-        "range_m": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number", "minimum": 0}, "max": {"type": "number", "minimum": 0}}},
-        "amplitude_unit": {"enum": ["ADC_LSB", "V", "W", "UNKNOWN"]},
-        "temperature_c": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
-        "supply_v": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number", "minimum": 0}, "max": {"type": "number", "minimum": 0}}},
-        "incidence_angle_rad": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
-        "surface_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        "range_m": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "amplitude_unit": {
+          "enum": [
+            "ADC_LSB",
+            "V",
+            "W",
+            "UNKNOWN"
+          ]
+        },
+        "temperature_c": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "supply_v": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "incidence_angle_rad": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "surface_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
-    "parameter_covariance_uri": {"type": "string", "minLength": 1},
-    "uncertainty_model_uri": {"type": "string", "minLength": 1},
-    "calibration_set_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "check_set_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "status": {"enum": ["DRAFT", "ACTIVE", "EXPIRED", "SUPERSEDED"]}
+    "parameter_covariance_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty_model_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibration_set_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "check_set_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "EXPIRED",
+        "SUPERSEDED"
+      ]
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"status": {"const": "ACTIVE"}}, "required": ["status"]},
-      "then": {"properties": {"applicability": {"properties": {"amplitude_unit": {"enum": ["ADC_LSB", "V", "W"]}}}}}
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ACTIVE"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "applicability": {
+            "properties": {
+              "amplitude_unit": {
+                "enum": [
+                  "ADC_LSB",
+                  "V",
+                  "W"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

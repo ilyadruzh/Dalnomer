@@ -4,20 +4,83 @@
   "title": "Timebase metadata v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["epoch", "timescale", "clock_id", "timestamp_event", "synchronization_status"],
+  "required": [
+    "epoch",
+    "timescale",
+    "clock_id",
+    "timestamp_event",
+    "synchronization_status"
+  ],
   "properties": {
-    "epoch": {"type": "string", "format": "date-time"},
-    "timescale": {"enum": ["UTC", "TAI", "MONOTONIC", "GPS", "OTHER"]},
-    "clock_id": {"type": "string", "minLength": 1},
-    "timestamp_event": {"enum": ["TRIGGER", "ADC_SAMPLE", "MODULE_RESPONSE", "ENCODER_SAMPLE", "FINAL_RECORD", "CUSTOM"]},
-    "synchronization_status": {"enum": ["SYNCED", "UNSYNCED", "DEGRADED", "UNKNOWN"]},
-    "timestamp_uncertainty_ns": {"type": ["integer", "null"], "minimum": 0},
-    "source_reference_id": {"type": ["string", "null"]}
+    "epoch": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timescale": {
+      "enum": [
+        "UTC",
+        "TAI",
+        "MONOTONIC",
+        "GPS",
+        "OTHER"
+      ]
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_event": {
+      "enum": [
+        "TRIGGER",
+        "ADC_SAMPLE",
+        "MODULE_RESPONSE",
+        "ENCODER_SAMPLE",
+        "FINAL_RECORD",
+        "CUSTOM"
+      ]
+    },
+    "synchronization_status": {
+      "enum": [
+        "SYNCED",
+        "UNSYNCED",
+        "DEGRADED",
+        "UNKNOWN"
+      ]
+    },
+    "timestamp_uncertainty_ns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source_reference_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"synchronization_status": {"const": "SYNCED"}}, "required": ["synchronization_status"]},
-      "then": {"properties": {"timestamp_uncertainty_ns": {"type": "integer", "minimum": 0}}}
+      "if": {
+        "properties": {
+          "synchronization_status": {
+            "const": "SYNCED"
+          }
+        },
+        "required": [
+          "synchronization_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "timestamp_uncertainty_ns": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
     }
   ]
 }

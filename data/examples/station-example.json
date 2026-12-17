@@ -28,9 +28,18 @@
   "mechanical_configuration": {
     "boresight_version": "BORE-TEST-1",
     "lever_arm_version": "LEVER-TEST-1",
-    "azimuth_range_deg": {"min": -180.0, "max": 180.0},
-    "elevation_range_deg": {"min": -30.0, "max": 90.0},
+    "azimuth_range_deg": {
+      "min": -180.0,
+      "max": 180.0
+    },
+    "elevation_range_deg": {
+      "min": -30.0,
+      "max": 90.0
+    },
     "encoder_model": "TEST-ENCODER",
-    "mechanical_limits": ["SOFTWARE_STOP", "HARD_STOP"]
+    "mechanical_limits": [
+      "SOFTWARE_STOP",
+      "HARD_STOP"
+    ]
   }
 }

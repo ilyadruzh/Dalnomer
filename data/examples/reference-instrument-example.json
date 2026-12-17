@@ -10,6 +10,11 @@
     "valid_until": "2027-01-01",
     "reference_standard": "TEST-LENGTH-STANDARD"
   },
-  "uncertainty": {"value": 1.0, "unit": "MM", "k": 2.0, "distribution": "NORMAL"},
+  "uncertainty": {
+    "value": 1.0,
+    "unit": "MM",
+    "k": 2.0,
+    "distribution": "NORMAL"
+  },
   "traceability": "ACCREDITED_LAB"
 }

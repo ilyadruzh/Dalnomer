@@ -4,35 +4,116 @@
   "title": "Reference instrument v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["instrument_id", "manufacturer", "model", "serial_number", "certificate", "uncertainty", "traceability"],
+  "required": [
+    "instrument_id",
+    "manufacturer",
+    "model",
+    "serial_number",
+    "certificate",
+    "uncertainty",
+    "traceability"
+  ],
   "properties": {
-    "instrument_id": {"type": "string", "pattern": "^EQ-[A-Z0-9-]+$"},
-    "manufacturer": {"type": "string", "minLength": 1},
-    "model": {"type": "string", "minLength": 1},
-    "serial_number": {"type": "string", "minLength": 1},
+    "instrument_id": {
+      "type": "string",
+      "pattern": "^EQ-[A-Z0-9-]+$"
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serial_number": {
+      "type": "string",
+      "minLength": 1
+    },
     "certificate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["certificate_id", "uri", "issued_at", "valid_until", "reference_standard"],
+      "required": [
+        "certificate_id",
+        "uri",
+        "issued_at",
+        "valid_until",
+        "reference_standard"
+      ],
       "properties": {
-        "certificate_id": {"type": "string", "minLength": 1},
-        "uri": {"type": "string", "minLength": 1},
-        "issued_at": {"type": "string", "format": "date"},
-        "valid_until": {"type": "string", "format": "date"},
-        "reference_standard": {"type": "string", "minLength": 1}
+        "certificate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date"
+        },
+        "reference_standard": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "uncertainty": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "unit", "k", "distribution"],
+      "required": [
+        "value",
+        "unit",
+        "k",
+        "distribution"
+      ],
       "properties": {
-        "value": {"type": "number", "minimum": 0},
-        "unit": {"enum": ["M", "MM", "UM", "NM", "PS", "NS", "ARCSEC", "DEG", "V", "W", "DB"]},
-        "k": {"type": "number", "exclusiveMinimum": 0},
-        "distribution": {"enum": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "OTHER"]}
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "M",
+            "MM",
+            "UM",
+            "NM",
+            "PS",
+            "NS",
+            "ARCSEC",
+            "DEG",
+            "V",
+            "W",
+            "DB"
+          ]
+        },
+        "k": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "distribution": {
+          "enum": [
+            "NORMAL",
+            "RECTANGULAR",
+            "TRIANGULAR",
+            "OTHER"
+          ]
+        }
       }
     },
-    "traceability": {"enum": ["ACCREDITED_LAB", "NATIONAL_LAB", "MANUFACTURER", "INTERNAL_COMPARISON", "UNKNOWN"]}
+    "traceability": {
+      "enum": [
+        "ACCREDITED_LAB",
+        "NATIONAL_LAB",
+        "MANUFACTURER",
+        "INTERNAL_COMPARISON",
+        "UNKNOWN"
+      ]
+    }
   }
 }

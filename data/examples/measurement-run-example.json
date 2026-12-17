@@ -33,10 +33,19 @@
     "mechanical_configuration": {
       "boresight_version": "BORE-TEST-1",
       "lever_arm_version": "LEVER-TEST-1",
-      "azimuth_range_deg": {"min": -180.0, "max": 180.0},
-      "elevation_range_deg": {"min": -30.0, "max": 90.0},
+      "azimuth_range_deg": {
+        "min": -180.0,
+        "max": 180.0
+      },
+      "elevation_range_deg": {
+        "min": -30.0,
+        "max": 90.0
+      },
       "encoder_model": "TEST-ENCODER",
-      "mechanical_limits": ["SOFTWARE_STOP", "HARD_STOP"]
+      "mechanical_limits": [
+        "SOFTWARE_STOP",
+        "HARD_STOP"
+      ]
     }
   },
   "environment": {
@@ -64,7 +73,12 @@
         "valid_until": "2027-01-01",
         "reference_standard": "TEST-LENGTH-STANDARD"
       },
-      "uncertainty": {"value": 1.0, "unit": "MM", "k": 2.0, "distribution": "NORMAL"},
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "MM",
+        "k": 2.0,
+        "distribution": "NORMAL"
+      },
       "traceability": "ACCREDITED_LAB"
     }
   ],
@@ -126,13 +140,30 @@
     "station_transforms": [
       {
         "station_id": "ST-TEST",
-        "translation_m": [0.1, 0.2, 0.3],
-        "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "translation_m": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
         "quaternion_norm": 1.0
       }
     ],
-    "target_ids": ["TGT-001", "TGT-002", "TGT-003"],
-    "check_point_ids": ["CHK-001", "CHK-002", "CHK-003"],
+    "target_ids": [
+      "TGT-001",
+      "TGT-002",
+      "TGT-003"
+    ],
+    "check_point_ids": [
+      "CHK-001",
+      "CHK-002",
+      "CHK-003"
+    ],
     "covariance": {
       "matrix_uri": "test://covariance/registration",
       "reference_covariance_uri": "test://covariance/reference",
@@ -142,9 +173,21 @@
       "rms_3d_mm": 10.0,
       "max_error_mm": 20.0,
       "u_reg": [
-        {"axis": "X", "expanded_uncertainty_mm": 5.0, "k": 2.0},
-        {"axis": "Y", "expanded_uncertainty_mm": 6.0, "k": 2.0},
-        {"axis": "Z", "expanded_uncertainty_mm": 7.0, "k": 2.0}
+        {
+          "axis": "X",
+          "expanded_uncertainty_mm": 5.0,
+          "k": 2.0
+        },
+        {
+          "axis": "Y",
+          "expanded_uncertainty_mm": 6.0,
+          "k": 2.0
+        },
+        {
+          "axis": "Z",
+          "expanded_uncertainty_mm": 7.0,
+          "k": 2.0
+        }
       ]
     },
     "decision": "NOT_EVALUATED"

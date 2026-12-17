@@ -4,27 +4,94 @@
   "title": "Environment envelope v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["temperature_module_c", "temperature_target_c", "temperature_reference_c", "supply_v", "supply_current_a", "illumination_value", "illumination_unit", "illumination_spectrum_ref", "incidence_angle_rad", "surface_id"],
+  "required": [
+    "temperature_module_c",
+    "temperature_target_c",
+    "temperature_reference_c",
+    "supply_v",
+    "supply_current_a",
+    "illumination_value",
+    "illumination_unit",
+    "illumination_spectrum_ref",
+    "incidence_angle_rad",
+    "surface_id"
+  ],
   "properties": {
-    "temperature_module_c": {"type": "number"},
-    "temperature_target_c": {"type": "number"},
-    "temperature_reference_c": {"type": "number"},
-    "supply_v": {"type": "number", "minimum": 0},
-    "supply_current_a": {"type": "number", "minimum": 0},
-    "illumination_value": {"type": "number", "minimum": 0},
-    "illumination_unit": {"enum": ["W_M2", "LUX", "UNKNOWN"]},
-    "illumination_spectrum_ref": {"type": "string", "minLength": 1},
-    "incidence_angle_rad": {"type": "number"},
-    "surface_id": {"type": "string", "minLength": 1},
-    "wind_speed_m_s": {"type": "number", "minimum": 0},
-    "precipitation": {"enum": ["NONE", "RAIN", "SNOW", "FOG", "OTHER"]},
-    "visibility_m": {"type": "number", "minimum": 0}
+    "temperature_module_c": {
+      "type": "number"
+    },
+    "temperature_target_c": {
+      "type": "number"
+    },
+    "temperature_reference_c": {
+      "type": "number"
+    },
+    "supply_v": {
+      "type": "number",
+      "minimum": 0
+    },
+    "supply_current_a": {
+      "type": "number",
+      "minimum": 0
+    },
+    "illumination_value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "illumination_unit": {
+      "enum": [
+        "W_M2",
+        "LUX",
+        "UNKNOWN"
+      ]
+    },
+    "illumination_spectrum_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incidence_angle_rad": {
+      "type": "number"
+    },
+    "surface_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wind_speed_m_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "precipitation": {
+      "enum": [
+        "NONE",
+        "RAIN",
+        "SNOW",
+        "FOG",
+        "OTHER"
+      ]
+    },
+    "visibility_m": {
+      "type": "number",
+      "minimum": 0
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"illumination_unit": {"const": "UNKNOWN"}}, "required": ["illumination_unit"]},
+      "if": {
+        "properties": {
+          "illumination_unit": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "illumination_unit"
+        ]
+      },
       "then": {},
-      "else": {"required": ["illumination_spectrum_ref"]}
+      "else": {
+        "required": [
+          "illumination_spectrum_ref"
+        ]
+      }
     }
   ]
 }
