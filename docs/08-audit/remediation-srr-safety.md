@@ -1,0 +1,69 @@
+# Remediation record: приоритетные issues #7 и #5
+
+**Версия:** 0.2-draft  
+**Дата:** 2026-12-17  
+**Исходный аудит:** `2026-12-17-initial-baseline-audit.md`  
+**Статус:** документационные исправления подготовлены; независимый review и аппаратная верификация не выполнены.
+
+## 1. Принцип закрытия
+
+Issues #7 и #5 не должны закрываться только из-за появления новых файлов. Для закрытия требуется review PR, успешные структурные/логические проверки и явное понимание оставшихся внешних блокеров. Safety-испытания и residual decisions остаются отдельными доказательствами.
+
+## 2. Issue #7 — SRR
+
+| Finding | Исправление | Доказательство | Состояние |
+|---|---|---|---|
+| AUD-C-001 — нет критерия здания | Добавлены SYS-026/027/028; VC-REG-001 принимает RMS 20 мм, max 50 мм и `U_reg(k=2)` на замороженных check points | `system_requirements.csv`, `verification_cases.csv`, `semantic-coverage.md` | Design ready for review; значения TBC и эксперимент не выполнен |
+| AUD-C-002 — неполное покрытие STK | Добавлены SYS-029…044 и STK-013; покрыты FOV, шаг, время, полнота, транспортировка, периодический контроль, электробезопасность, ЭМС и нелазерные риски | 13 STK / 44 SYS; матрица покрытия | Design ready for review; числовые TBD остаются |
+| AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновлённый M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
+| Фазы SYS-002/VC-SAF/CFG/SCAN | M1-исследования отделены от M2-приёмки; motion M3, CFG и SCAN разделены по фазам | 27 процедур; due-phase validator | Проверено структурно |
+
+## 3. Issue #5 — Safety/TRR
+
+| Finding | Исправление | Доказательство | Состояние |
+|---|---|---|---|
+| AUD-C-004 — «снимает inhibit» | Заменено на активацию `LASER_INHIBIT` и снятие `LASER_POWER_ENABLE`; добавлен сигнальный словарь | `system-architecture.md`, `safety-concept-and-truth-table.md` | Проверено текстом и Mermaid render |
+| AUD-C-005 — универсальный SERVICE permit | NORMAL и SERVICE разделены; неизвестный режим/permit запрещён; SERVICE не расширяет AEL | 20 STT-векторов и mutation test | Логика проверена; аппаратура не проверена |
+| AUD-C-006 — неполные опасности | Все HAZ-001…008 связаны с требованиями и процедурами; residual policy явно оставляет Pending как блокер | 8 hazards / 19 hazard links | Покрытие есть; residual decisions не выполнены |
+| AUD-C-007 — нет raw/safety paths | Добавлены raw packetizer/store, raw reference, независимые `LASER_INHIBIT` и `MOTION_DISABLE` | Функциональная и контекстная диаграммы | Mermaid проверен; VC-DATA и fault injection впереди |
+
+## 4. Новые проверки
+
+```bash
+python3 tools/validate_traceability.py
+python3 tools/validate_srr_safety.py
+python3 -m unittest discover -s tools/tests -p 'test_*.py'
+python3 -m json.tool data/schemas/point-record-v0.1.json >/dev/null
+```
+
+Проверяются:
+
+- структурные ID и двусторонние связи;
+- due-phase покрытие каждого требования;
+- RMS/max/`U_reg` в требованиях и VC-REG-001;
+- семантические дети ключевых STK;
+- все HAZ-001…008 и существование их требований/процедур;
+- 20 truth-table векторов;
+- запрет небезопасной формулировки и универсального `SERVICE_AUTHORIZED`;
+- наличие raw-to-archive и независимых safety-выходов;
+- отклонение намеренно повреждённых truth vector, hazard link, phase, threshold и semantic child.
+
+Эти проверки не заменяют смысловой SRR, DOORS import, HIL, аппаратные fault injection и метрологическую приёмку.
+
+## 5. Оставшиеся блокеры
+
+1. **#3:** ответы заказчика и доступная измерительная база.
+2. **#4:** measurand, ковариации, decision rules, allocations и оптические модели.
+3. **#6:** trade study, coordinate model, data architecture и PDR/component selection.
+4. **#8:** исполняемые method-specific процедуры A/B и fault-injection catalogue.
+5. **#9:** TBD register, полный DOORS/QA и ложные PASS общего валидатора.
+6. **#2:** GitHub Actions после предоставления workflow scope.
+7. Назначение независимых рецензентов, CCB и Safety Lead.
+
+Следовательно, после данного remediation остаются `M0_NOT_READY`, `TRR_NOT_READY`, `LASER_PERMIT=0`.
+
+## 6. Предлагаемое решение по issues
+
+- PR может быть принят как **завершение документационной части remediation #7/#5 после review**.
+- Сами issues #7/#5 рекомендуется оставить открытыми до подтверждения критериев их закрытия и явной регистрации оставшихся зависимостей.
+- Любое закрытие должно ссылаться на этот record и не содержать утверждения о пройденных аппаратных или метрологических испытаниях.
