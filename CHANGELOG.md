@@ -61,7 +61,7 @@
 - Отдельные процедуры M1/M2/M3/M4, 27 verification cases и 96 связей без изменения существующих ID.
 - `safety-concept-and-truth-table.md`, 20 машинно проверяемых векторов, раздельные NORMAL/SERVICE permit и fail-safe для unknown/stale.
 - `hazards.csv`, `hazard_links.csv` и `hazard-coverage.md`: все HAZ-001…008, 19 связей.
-- Явные raw-to-archive и независимые safety-пути в архитектуре; исправлена двусмысловая формулировка inhibit.
+- Явные raw-to-archive и независимые safety-пути в архитектуре; исправлена двусмысленная формулировка inhibit.
 - Целевой валидатор `validate_srr_safety.py` и mutation tests для фаз, building thresholds, опасностей, семантического покрытия и truth table.
 - `remediation-srr-safety.md` со статусом исправлений и оставшимися блокерами.
 
