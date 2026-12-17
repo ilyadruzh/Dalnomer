@@ -5,7 +5,7 @@
 ## 1. Текущий статус
 
 **Этап:** M0 — требования, ConOps, безопасность и измерительная база.  
-**Версия базы:** 0.2.0-draft, 2026-12-17.  
+**Версия базы:** 0.3.0-draft, 2026-12-17.  
 **Статус:** `M0_NOT_READY`; `TRR_NOT_READY`; `LASER_PERMIT=0`. Оборудование не собрано, испытания не проводились, метрологические характеристики не подтверждены.
 
 Предлагаемая цель первого прототипа — участок помещения или фасада на дальности до 20 м с проверкой ошибки на независимых контрольных точках. Числовые цели являются предметом анализа осуществимости, а не заявленными параметрами изделия.
@@ -36,22 +36,23 @@
 - [`docs/00-governance/`](docs/00-governance/) — Charter, допущения, вопросы, стандарты и [`control-gates.md`](docs/00-governance/control-gates.md).
 - [`docs/01-conops/conops.md`](docs/01-conops/conops.md) — концепция эксплуатации и сценарии.
 - [`docs/02-architecture/`](docs/02-architecture/) — trade study, архитектура и ADR.
-- [`docs/03-budgets/initial-error-budget.md`](docs/03-budgets/initial-error-budget.md) — первичный бюджет ошибок и расчёты.
+- [`docs/03-budgets/`](docs/03-budgets/) — бюджет ошибок, [`measurement-uncertainty-plan.md`](docs/03-budgets/measurement-uncertainty-plan.md) и [`engineering-allocations.md`](docs/03-budgets/engineering-allocations.md).
 - [`docs/04-requirements/requirements-overview.md`](docs/04-requirements/requirements-overview.md) и [`semantic-coverage.md`](docs/04-requirements/semantic-coverage.md) — 13 потребностей, 44 системных требования и смысловое покрытие.
 - [`docs/05-doors/doors-classic-model.md`](docs/05-doors/doors-classic-model.md) — модель IBM Rational DOORS Classic.
-- [`docs/06-verification/`](docs/06-verification/) — M0–M1, оборудование и первые эксперименты.
+- [`docs/06-verification/`](docs/06-verification/) — M0–M1, DOE и independent truth, процедуры A/B и fault-injection catalogue.
 - [`docs/07-safety/`](docs/07-safety/) — опасности, риски, [`safety-concept-and-truth-table.md`](docs/07-safety/safety-concept-and-truth-table.md) и [`hazard-coverage.md`](docs/07-safety/hazard-coverage.md).
-- [`docs/08-audit/`](docs/08-audit/) — независимый аудит и [`remediation-srr-safety.md`](docs/08-audit/remediation-srr-safety.md).
+- [`docs/08-audit/`](docs/08-audit/) — независимый аудит, [`remediation-srr-safety.md`](docs/08-audit/remediation-srr-safety.md) и [`remediation-metrology-procedures.md`](docs/08-audit/remediation-metrology-procedures.md).
 - [`doors/csv/`](doors/csv/) — таблицы для подготовки импорта в DOORS; **база DOORS здесь не создана**.
 - [`data/schemas/point-record-v0.1.json`](data/schemas/point-record-v0.1.json) — версионируемая схема записи точки.
 - [`data/safety/safety-truth-table.csv`](data/safety/safety-truth-table.csv) — 20 машинно проверяемых safety-векторов.
-- [`tools/validate_traceability.py`](tools/validate_traceability.py) и [`validate_srr_safety.py`](tools/validate_srr_safety.py) — структурные и целевые SRR/Safety-проверки.
+- [`tools/validate_traceability.py`](tools/validate_traceability.py), [`validate_srr_safety.py`](tools/validate_srr_safety.py) и [`validate_metrology_procedures.py`](tools/validate_metrology_procedures.py) — структурные, SRR/Safety и metrology/procedure-проверки.
 
 ## 5. Проверка базы
 
 ```bash
 python3 tools/validate_traceability.py
 python3 tools/validate_srr_safety.py
+python3 tools/validate_metrology_procedures.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 python3 -m json.tool data/schemas/point-record-v0.1.json >/dev/null
 ```
