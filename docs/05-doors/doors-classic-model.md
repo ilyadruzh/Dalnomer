@@ -1,6 +1,6 @@
 # Модель IBM Rational DOORS Classic
 
-**Версия:** 0.5-draft, 2026-12-17  
+**Версия:** 0.6-draft, 2026-12-17  
 **Связи:** issue #9, AUD-M-001…M-003  
 **Важно:** подготовлены спецификация и CSV для последующего переноса. База DOORS, формальные модули и baselines в IBM DOORS фактически не созданы.
 
@@ -89,6 +89,8 @@
 `requirement_links.csv` — **единственный источник связей**. `parent_ids` и `verification_ids` являются денормализованными views для импорта и должны совпадать с links. Их нельзя редактировать независимо.
 
 Для модуля `10_Test_Results` кандидатом на последующий импорт является `data/trr/result-register.json`: `result_id`, `procedure_id`, status, evidence class, configuration/hash, raw hashes, report URI и independent review. Для VC/EXP машинный валидатор требует совпадения status и `result_id` с `verification_cases.csv`; связь `has_result` не создаётся из одного заявления в JSON. Сейчас register пуст. Это exchange model, а не созданный DOORS result module или baseline.
+
+Для исходных решений M0 используются `data/m0/question-decisions.json` и `data/m0/evidence-register.json`. Аспекты решений связываются с Q/TBD, SYS и EXP/VC, а gate evidence — с G0. Двойные решения и независимые reviews источников отделяются от approval требований и verification results. Родительский TBD закрывается только после принятия всех аспектов; частичное M0-решение не удаляет более поздние TBD. Это подготовка import mapping, а не созданная DOORS база.
 
 ## 5. Статусная модель и baseline
 

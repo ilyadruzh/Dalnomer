@@ -1,8 +1,8 @@
 # Data Dictionary и модель измерительных конвертов
 
 **ID:** DAL-DATA-001  
-**Версия:** 0.5-draft, 2026-12-17  
-**Связи:** issues #1 и #6, AUD-M-007
+**Версия:** 0.6-draft, 2026-12-17  
+**Связи:** issues #1, #3 и #6, AUD-M-007
 
 ## 1. Иерархия данных
 
@@ -30,8 +30,11 @@ Measurement Run
 - `m1-doe-freeze-v0.1.json` — calibration/check/control роли, acceptance/invalidity, analysis version и freeze hash.
 - `trr-result-register-v0.1.json` — действительные результаты, raw/config/report и independent review для TRR.
 - `trr-gate-record-v0.1.json` — G1-01…G1-10, approvals, вычисляемое решение и запрет излучения.
+- `m0-question-decisions-v0.1.json` — 18 вопросов, 25 аспектов, applicability, evidence и dual independent reviews.
+- `m0-evidence-register-v0.1.json` — предметные источники решений и gate evidence с source type, hash и review.
+- `m0-gate-record-v0.1.json` — G0-01…G0-10, baseline, approvals и вычисляемый M0/M1-entry статус.
 
-Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями. Исключение `trr-gate-record-example.json` содержит текущий `NOT_READY` статус без результатов. Фактический `data/trr/result-register.json` пуст; synthetic TRR PASS существует только в памяти mutation tests и не сохраняется как экспериментальное свидетельство.
+Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями. Исключения `trr-gate-record-example.json` и `m0-gate-record-example.json` содержат текущие `NOT_READY` статусы без результатов. Фактические `data/trr/result-register.json` и `data/m0/evidence-register.json` пусты. `data/m0/question-decisions.json` содержит 25 UNANSWERED aspects; synthetic M0/M1 PASS существует только в памяти mutation tests и не сохраняется как свидетельство.
 
 ## 2. Обязательная семантика
 
@@ -113,6 +116,7 @@ Measurement Run
 
 ```bash
 python3 tools/validate_data_schemas.py
+python3 tools/validate_m0_inputs.py
 python3 tools/validate_m1_readiness.py
 ```
 
@@ -120,9 +124,10 @@ python3 tools/validate_m1_readiness.py
 
 1. Meta-validation всех JSON Schema по Draft 2020-12.
 2. Регистрацию схем и разрешение `$ref`.
-3. Положительные примеры всех 10 конвертов и пустой фактический TRR result register.
+3. Положительные примеры всех 11 конвертов и пустые фактические M0/TRR evidence registers.
 4. Негативные тесты: `UNKNOWN track`, неверный timestamp event/sync, неверная эпоха, пересечение target/check, неверная норма quaternion и неверная калибровочная область.
 5. Координатные примеры поворотов и station-to-world из DAL-FRAMES-001.
 6. M1 sequence/CRC/SHA-256/config/timestamp faults, DOE/hash/holdout mutations и TRR evidence mutations из [`m1-trr-and-dry-run.md`](m1-trr-and-dry-run.md).
+7. M0 aspect/source/review/parent-TBD/gate/approval mutations из [`../00-governance/m0-input-decisions-and-srr.md`](../00-governance/m0-input-decisions-and-srr.md).
 
 `raw_hash` и CRC не являются подписью происхождения. `FROZEN` не означает `APPROVED`. TRR result register перекрёстно сверяется с `verification_cases.csv`, а решение вычисляется из доказательств, а не из вручную записанного `overall_decision`.

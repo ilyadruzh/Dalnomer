@@ -1,6 +1,6 @@
 # Glossary проекта
 
-**Версия:** 0.5-draft, 2026-12-17  
+**Версия:** 0.6-draft, 2026-12-17  
 **Связи:** issues #1 и #6, AUD-L-002
 
 ## 1. Safety-сигналы
@@ -59,6 +59,10 @@
 | `freeze_hash` | SHA-256 canonical DOE без самого поля hash; изменение требует нового freeze |
 | `result register` | Реестр фактических TRR-результатов с raw/config/report и independent review; перекрёстно сверяется с verification cases |
 | `computed_decision` | TRR-решение, вычисленное из доказательств и блокеров, а не скопированное из заявленного `overall_decision` |
+| `decision aspect` | Независимо закрываемая часть вопроса Q со своим gate, областью, evidence и reviews; не равна всему родительскому TBD |
+| `M0-accepted aspect` | Аспект с конкретным значением, applicability, владельцем, допустимым источником и APPROVED reviews решения и источника |
+| `gate evidence` | Доказательство независимого gate review; не заменяет предметный сертификат, расчёт или эксперимент |
+| `M1_ENTRY_AUTHORIZED` | Разрешение входа в подготовку M1 после M0_PASS; не является разрешением излучения или TRR |
 | `INDETERMINATE` | Решение невозможно по принятой модели/неопределённости; не является PASS или FAIL |
 
 ## 4. Геометрия
