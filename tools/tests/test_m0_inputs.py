@@ -46,13 +46,31 @@ class M0InputTests(unittest.TestCase):
         result = readiness.validate_all(ROOT)
         self.assertEqual(18, result["questions"])
         self.assertEqual(25, result["aspects"])
-        self.assertEqual(25, result["unanswered"])
+        self.assertEqual(20, result["unanswered"])
+        self.assertEqual(5, result["proposed"])
+        self.assertEqual(5, result["evidence"])
 
     def test_current_m0_is_not_ready(self) -> None:
         result = m0.evaluate_current_m0(ROOT)
         self.assertEqual([], result["errors"])
         self.assertEqual("M0_NOT_READY", result["computed_decision"])
         self.assertFalse(result["m1_entry_computed"])
+
+    def test_proposed_customer_answers_do_not_close_m0(self) -> None:
+        _, questions_path, evidence_path = m0.current_m0_paths(ROOT)
+        questions = m1.load_json(questions_path)
+        evidence = m1.load_json(evidence_path)
+        proposed = [
+            item for question in questions["questions"] for item in question["aspects"]
+            if item["decision"]["status"] == "PROPOSED"
+        ]
+        self.assertEqual(5, len(proposed))
+        self.assertEqual(5, len(evidence["evidence"]))
+        for item in proposed:
+            self.assertEqual("PENDING", item["decision"]["independent_review"]["decision"])
+        result = m0.evaluate_current_m0(ROOT)
+        self.assertEqual([], result["errors"])
+        self.assertEqual("M0_NOT_READY", result["computed_decision"])
 
     def test_complete_synthetic_m0_has_a_valid_logic_path(self) -> None:
         result = self.evaluate()

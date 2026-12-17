@@ -56,10 +56,12 @@ def validate_all(root: Path = ROOT) -> dict:
 
     aspects = m0.aspect_map(questions)
     unanswered = sum(item["decision"]["status"] == "UNANSWERED" for item in aspects.values())
+    proposed = sum(item["decision"]["status"] == "PROPOSED" for item in aspects.values())
     return {
         "questions": len(questions["questions"]),
         "aspects": len(aspects),
         "unanswered": unanswered,
+        "proposed": proposed,
         "evidence": len(evidence["evidence"]),
         "current_blockers": len(current["blockers"]),
     }
@@ -74,8 +76,9 @@ def main() -> int:
     print(f"PASS: {result['questions']} questions and {result['aspects']} independently evidenced decision aspects")
     print("PASS: M0 evidence, parent TBD and positive/negative gate decision logic")
     print(
-        f"CURRENT: {result['unanswered']} unanswered aspects; {result['evidence']} evidence records; "
-        f"{result['current_blockers']} blockers; M0_NOT_READY; M1_ENTRY_AUTHORIZED=0"
+        f"CURRENT: {result['unanswered']} unanswered and {result['proposed']} proposed aspects; "
+        f"{result['evidence']} evidence records; {result['current_blockers']} blockers; "
+        "M0_NOT_READY; M1_ENTRY_AUTHORIZED=0"
     )
     print("NOTE: no customer answer, independent approval or M0/SRR authorization is claimed")
     return 0
