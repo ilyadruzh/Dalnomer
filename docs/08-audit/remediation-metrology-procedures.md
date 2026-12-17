@@ -34,6 +34,8 @@
 python3 tools/validate_traceability.py
 python3 tools/validate_srr_safety.py
 python3 tools/validate_metrology_procedures.py
+python3 tools/validate_data_schemas.py
+python3 tools/validate_coordinate_model.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
 

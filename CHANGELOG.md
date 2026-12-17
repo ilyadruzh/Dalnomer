@@ -2,6 +2,23 @@
 
 Проект использует стабильные идентификаторы и семантическое версионирование документной базы до появления первой утверждённой базовой линии.
 
+## 0.4.0-draft — 2026-12-17
+
+### Добавлено по issues #6 и #9
+
+- Четыре сценария trade study и 9 one-way perturbations с фактическим пересчётом; разделены метод измерения и make/buy-стратегия.
+- `coordinate-frames-and-transformations.md`: нотация `T_AB`, порядок `R_z(α)R_y(−β)`, encoder zero/sign, boresight, lever arm и station-to-world.
+- M1-CSR перед закупкой и M2-PDR для полной архитектуры и выбора компонентов.
+- Связанные схемы run/station/calibration/environment/reference/registration/point/timebase, 7 синтетических примеров и Data Dictionary/Glossary.
+- Полный `tbd_register.csv`: 156 записей с owner, gate и closure evidence; полное покрытие всех TBD/TBC в CSV.
+- Нормализованная DOORS-модель: `verification_ids`, `child_requirement_ids`, approval/implementation/execution statuses и расширенный словарь `type`.
+- Полный `validate_traceability.py`, `validate_data_schemas.py`, `validate_coordinate_model.py`, `validate_trade_study.py` и 30 baseline/mutation tests.
+- `remediation-pdr-doors.md` со статусом и оставшимися доказательствами.
+
+### Состояние
+
+Архитектура, схемы и проверки готовы к review. `M0_NOT_READY`, `TRR_NOT_READY`, `LASER_PERMIT=0`: независимые reviews, ответы заказчика, аппаратные и метрологические результаты отсутствуют. База DOORS не создана.
+
 ## 0.3.0-draft — 2026-12-17
 
 ### Добавлено по issues #4 и #8
