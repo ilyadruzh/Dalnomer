@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "station-envelope-v0.1.json",
+  "title": "Station envelope v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["station_id", "frame_conventions", "timebase", "calibration_version", "mechanical_configuration"],
+  "properties": {
+    "station_id": {"type": "string", "pattern": "^ST-[A-Z0-9-]+$"},
+    "frame_conventions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["right_handed", "x_axis", "y_axis", "z_axis", "angle_order", "azimuth_positive", "elevation_positive", "encoder_sign_azimuth", "encoder_sign_elevation", "encoder_zero_azimuth_rad", "encoder_zero_elevation_rad", "coordinate_units", "frame_conventions_version"],
+      "properties": {
+        "right_handed": {"const": true},
+        "x_axis": {"const": "FORWARD"},
+        "y_axis": {"const": "LEFT"},
+        "z_axis": {"const": "UP"},
+        "angle_order": {"const": "AZIMUTH_THEN_ELEVATION"},
+        "azimuth_positive": {"const": "X_TO_Y"},
+        "elevation_positive": {"const": "X_TO_Z"},
+        "encoder_sign_azimuth": {"enum": [-1, 1]},
+        "encoder_sign_elevation": {"enum": [-1, 1]},
+        "encoder_zero_azimuth_rad": {"type": "number"},
+        "encoder_zero_elevation_rad": {"type": "number"},
+        "coordinate_units": {"enum": ["M", "MM"]},
+        "frame_conventions_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "timebase": {"$ref": "metadata-timebase-v0.1.json"},
+    "calibration_version": {"type": "string", "minLength": 1},
+    "mechanical_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boresight_version", "lever_arm_version", "azimuth_range_deg", "elevation_range_deg", "encoder_model", "mechanical_limits"],
+      "properties": {
+        "boresight_version": {"type": "string", "minLength": 1},
+        "lever_arm_version": {"type": "string", "minLength": 1},
+        "azimuth_range_deg": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
+        "elevation_range_deg": {"type": "object", "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
+        "encoder_model": {"type": "string", "minLength": 1},
+        "mechanical_limits": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "temperature_module_c": 20.0,
+  "temperature_target_c": 20.1,
+  "temperature_reference_c": 20.0,
+  "supply_v": 12.0,
+  "supply_current_a": 0.5,
+  "illumination_value": 100.0,
+  "illumination_unit": "LUX",
+  "illumination_spectrum_ref": "TEST-SPECTRUM-1",
+  "incidence_angle_rad": 0.0,
+  "surface_id": "SURF-TEST-MATTE"
+}

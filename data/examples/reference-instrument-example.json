@@ -1,0 +1,15 @@
+{
+  "instrument_id": "EQ-TEST-001",
+  "manufacturer": "TEST-LAB",
+  "model": "TEST-RANGER",
+  "serial_number": "SN-TEST-001",
+  "certificate": {
+    "certificate_id": "CERT-TEST-001",
+    "uri": "test://certificate/1",
+    "issued_at": "2026-01-01",
+    "valid_until": "2027-01-01",
+    "reference_standard": "TEST-LENGTH-STANDARD"
+  },
+  "uncertainty": {"value": 1.0, "unit": "MM", "k": 2.0, "distribution": "NORMAL"},
+  "traceability": "ACCREDITED_LAB"
+}
