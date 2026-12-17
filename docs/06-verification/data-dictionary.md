@@ -124,7 +124,7 @@ python3 tools/validate_m1_readiness.py
 
 1. Meta-validation всех JSON Schema по Draft 2020-12.
 2. Регистрацию схем и разрешение `$ref`.
-3. Положительные примеры всех 11 конвертов и пустые фактические M0/TRR evidence registers.
+3. Положительные примеры всех 11 конвертов, 5 M0 PROPOSED evidence records и пустой TRR result register.
 4. Негативные тесты: `UNKNOWN track`, неверный timestamp event/sync, неверная эпоха, пересечение target/check, неверная норма quaternion и неверная калибровочная область.
 5. Координатные примеры поворотов и station-to-world из DAL-FRAMES-001.
 6. M1 sequence/CRC/SHA-256/config/timestamp faults, DOE/hash/holdout mutations и TRR evidence mutations из [`m1-trr-and-dry-run.md`](m1-trr-and-dry-run.md).
