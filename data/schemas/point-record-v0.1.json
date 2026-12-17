@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ilyadruzh/Dalnomer/blob/main/data/schemas/point-record-v0.1.json",
+  "title": "Dalnomer point record v0.1",
+  "description": "Draft point envelope. Invalid measurements retain diagnostics; null is used when a value cannot be measured. Quality units and flag algorithms remain TBD until the applicable ICD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "measurement_id",
+    "track",
+    "station_id",
+    "point_index",
+    "range_m",
+    "azimuth_rad",
+    "elevation_rad",
+    "x_m",
+    "y_m",
+    "z_m",
+    "signal_amplitude",
+    "amplitude_unit",
+    "signal_quality",
+    "temperature_c",
+    "timestamp_ns",
+    "timebase",
+    "valid",
+    "validity_flags",
+    "calibration_version",
+    "fpga_version",
+    "software_version",
+    "configuration_version",
+    "raw_reference"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "measurement_id": {"type": "string", "minLength": 1},
+    "track": {"enum": ["A", "B", "C", "UNKNOWN"]},
+    "station_id": {"type": "string", "minLength": 1},
+    "point_index": {"type": "integer", "minimum": 0},
+    "range_m": {"type": ["number", "null"], "minimum": 0},
+    "azimuth_rad": {"type": ["number", "null"]},
+    "elevation_rad": {"type": ["number", "null"]},
+    "x_m": {"type": ["number", "null"]},
+    "y_m": {"type": ["number", "null"]},
+    "z_m": {"type": ["number", "null"]},
+    "signal_amplitude": {"type": ["number", "null"], "minimum": 0},
+    "amplitude_unit": {"enum": ["ADC_LSB", "V", "W", "UNKNOWN"]},
+    "signal_quality": {"type": ["number", "null"], "minimum": 0},
+    "temperature_c": {"type": ["number", "null"]},
+    "timestamp_ns": {"type": ["integer", "null"], "minimum": 0},
+    "timebase": {"type": "string", "minLength": 1},
+    "valid": {"type": "boolean"},
+    "validity_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "LOW_SNR",
+          "SATURATION",
+          "MIXED_PIXEL",
+          "RANGE_AMBIGUITY",
+          "ARITHMETIC_OVERFLOW",
+          "TIMESTAMP_INVALID",
+          "MOTION_INVALID",
+          "CALIBRATION_INVALID",
+          "OUT_OF_ENVELOPE",
+          "PACKET_LOSS",
+          "OTHER"
+        ]
+      }
+    },
+    "calibration_version": {"type": "string", "minLength": 1},
+    "fpga_version": {"type": "string", "minLength": 1},
+    "software_version": {"type": "string", "minLength": 1},
+    "configuration_version": {"type": "string", "minLength": 1},
+    "raw_reference": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"valid": {"const": true}},
+        "required": ["valid"]
+      },
+      "then": {
+        "properties": {
+          "range_m": {"type": "number", "minimum": 0},
+          "azimuth_rad": {"type": "number"},
+          "elevation_rad": {"type": "number"},
+          "x_m": {"type": "number"},
+          "y_m": {"type": "number"},
+          "z_m": {"type": "number"},
+          "timestamp_ns": {"type": "integer", "minimum": 0},
+          "validity_flags": {"maxItems": 0}
+        }
+      },
+      "else": {
+        "properties": {
+          "validity_flags": {"minItems": 1}
+        }
+      }
+    }
+  ]
+}

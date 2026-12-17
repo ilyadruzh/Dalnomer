@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+build/
+dist/
+*.bit
+*.bin
+*.jou
+*.log
