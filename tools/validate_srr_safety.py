@@ -50,7 +50,7 @@ def validate_phase_coverage(requirements: list[dict[str, str]], cases: list[dict
     for requirement in requirements:
         req_id = requirement["id"]
         due = phase_end(requirement["phase"])
-        verification_ids = split(requirement["child_ids"])
+        verification_ids = split(requirement["verification_ids"])
         if not verification_ids:
             errors.append(f"{req_id}: no verification")
             continue
@@ -128,7 +128,7 @@ def validate_building_acceptance(requirements: list[dict[str, str]], cases: list
             raise ValueError(f"{req_id}: building threshold {threshold} mm is not explicit")
         if not any(alias in (req["title"] + " " + req["text"]).lower() for alias in aliases):
             raise ValueError(f"{req_id}: required error metric is not explicit")
-        if "VC-REG-001" not in split(req["child_ids"]):
+        if "VC-REG-001" not in split(req["verification_ids"]):
             raise ValueError(f"{req_id}: not linked to VC-REG-001")
         if "check" not in req["acceptance_criterion"].lower():
             raise ValueError(f"{req_id}: independent check points are not explicit")

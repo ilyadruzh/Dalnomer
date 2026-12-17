@@ -81,7 +81,7 @@ def validate_cases(root: Path) -> None:
     if missing:
         raise ValueError(f"missing A/B procedures: {sorted(missing)}")
     for case in cases:
-        if case["status"] != "Planned" or case["result_id"]:
+        if case["execution_status"] != "Planned" or case["result_id"]:
             raise ValueError(f"{case['id']}: results are being claimed without evidence")
 
 
