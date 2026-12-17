@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trr-result-register-v0.1.json",
+  "title": "TRR result evidence register v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "results"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result_id",
+          "procedure_id",
+          "status",
+          "evidence_class",
+          "configuration_version",
+          "config_hash",
+          "raw_hashes",
+          "report_uri",
+          "independent_review"
+        ],
+        "properties": {
+          "result_id": {"type": "string", "pattern": "^RES-[A-Z0-9-]+$"},
+          "procedure_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["Passed", "Failed", "Blocked"]},
+          "evidence_class": {"enum": ["EXP", "HIL", "INSPECTION", "ANALYSIS", "SIM"]},
+          "configuration_version": {"type": "string", "minLength": 1},
+          "config_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "raw_hashes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          },
+          "report_uri": {"type": "string", "minLength": 1},
+          "independent_review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reviewer_id", "reviewed_at", "decision"],
+            "properties": {
+              "reviewer_id": {"type": "string", "minLength": 1},
+              "reviewed_at": {"type": "string", "format": "date-time"},
+              "decision": {"enum": ["APPROVE", "REJECT", "PENDING"]}
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {"status": {"const": "Passed"}},
+              "required": ["status"]
+            },
+            "then": {
+              "properties": {
+                "evidence_class": {"enum": ["EXP", "HIL", "INSPECTION", "ANALYSIS"]},
+                "independent_review": {
+                  "properties": {"decision": {"const": "APPROVE"}}
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

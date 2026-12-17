@@ -39,6 +39,9 @@ def validate_example_set(registry: SchemaRegistry | None = None) -> None:
         ("registration-envelope-v0.1.json", "registration-example.json"),
         ("measurement-run-v0.1.json", "measurement-run-example.json"),
         ("calibration-envelope-v0.1.json", "calibration-example.json"),
+        ("raw-packet-v0.1.json", "raw-packet-example.json"),
+        ("m1-doe-freeze-v0.1.json", "m1-doe-freeze-example.json"),
+        ("trr-gate-record-v0.1.json", "trr-gate-record-example.json"),
     ]
     for schema_name, example_name in pairs:
         schema = load_json(SCHEMAS / schema_name)

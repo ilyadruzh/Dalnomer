@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trr-gate-record-v0.1.json",
+  "title": "M1 test readiness review gate record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gate_id",
+    "baseline_commit",
+    "m0_gate",
+    "gates",
+    "overall_decision",
+    "laser_permit",
+    "approvals",
+    "blocking_issue_ids"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "gate_id": {"const": "M1-TRR"},
+    "baseline_commit": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "m0_gate": {"enum": ["PASS", "NOT_READY"]},
+    "gates": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate_id", "status", "preparation_refs", "result_ids"],
+        "properties": {
+          "gate_id": {"type": "string", "pattern": "^G1-[0-9]{2}$"},
+          "status": {"enum": ["PASS", "FAIL", "BLOCKED", "PLANNED"]},
+          "preparation_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "result_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^RES-[A-Z0-9-]+$"}
+          }
+        }
+      }
+    },
+    "overall_decision": {"enum": ["PASS", "NOT_READY"]},
+    "laser_permit": {"type": "boolean"},
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "person_id", "decision", "signed_at", "signature_reference"],
+        "properties": {
+          "role": {"enum": ["Safety Lead", "Metrology", "V&V", "Operator"]},
+          "person_id": {"type": "string", "minLength": 1},
+          "decision": {"enum": ["APPROVE", "REJECT", "ABSTAIN"]},
+          "signed_at": {"type": "string", "format": "date-time"},
+          "signature_reference": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "blocking_issue_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^ISSUE-[0-9]+$"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"overall_decision": {"const": "PASS"}},
+        "required": ["overall_decision"]
+      },
+      "then": {
+        "properties": {
+          "baseline_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+          "m0_gate": {"const": "PASS"},
+          "laser_permit": {"const": true}
+        },
+        "required": ["baseline_commit"]
+      },
+      "else": {
+        "properties": {"laser_permit": {"const": false}}
+      }
+    }
+  ]
+}

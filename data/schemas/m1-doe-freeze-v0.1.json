@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "m1-doe-freeze-v0.1.json",
+  "title": "M1 range DOE freeze manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "doe_id",
+    "experiment_id",
+    "track",
+    "evidence_class",
+    "approval_status",
+    "status",
+    "execution_stage",
+    "range_m",
+    "calibration_distances_m",
+    "check_distances_m",
+    "control_return_distances_m",
+    "min_repeats_per_condition",
+    "order",
+    "randomization_seed_reference",
+    "acceptance_references",
+    "invalidity_criteria",
+    "outlier_rule",
+    "analysis",
+    "freeze_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "doe_id": {"type": "string", "pattern": "^DOE-[A-Z0-9-]+$"},
+    "experiment_id": {"const": "EXP-M1-002"},
+    "track": {"enum": ["A", "B"]},
+    "evidence_class": {"enum": ["SIM", "EXP"]},
+    "approval_status": {"enum": ["DRAFT", "REVIEWED", "APPROVED"]},
+    "status": {"enum": ["DRAFT", "FROZEN", "SUPERSEDED"]},
+    "execution_stage": {"enum": ["PILOT", "CONFIRM"]},
+    "range_m": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "minimum": 0}
+      }
+    },
+    "calibration_distances_m": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "check_distances_m": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "control_return_distances_m": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "min_repeats_per_condition": {"type": "integer", "minimum": 1},
+    "order": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {"enum": ["ASCENDING", "DESCENDING", "RANDOMIZED_BLOCKS"]}
+    },
+    "randomization_seed_reference": {"type": "string", "minLength": 1},
+    "acceptance_references": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "invalidity_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "outlier_rule": {"type": "string", "minLength": 1},
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysis_id",
+        "script_uri",
+        "script_sha256",
+        "method",
+        "research_only",
+        "formal_decision",
+        "check_data_for_fitting"
+      ],
+      "properties": {
+        "analysis_id": {"type": "string", "minLength": 1},
+        "script_uri": {"const": "tools/m1_evidence.py"},
+        "script_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "method": {"const": "RESEARCH_STATS_ONLY"},
+        "research_only": {"const": true},
+        "formal_decision": {"const": "NOT_EVALUATED"},
+        "check_data_for_fitting": {"const": false}
+      }
+    },
+    "freeze_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

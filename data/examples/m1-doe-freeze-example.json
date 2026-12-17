@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1.0",
+  "doe_id": "DOE-SIM-M1-RANGE-1",
+  "experiment_id": "EXP-M1-002",
+  "track": "A",
+  "evidence_class": "SIM",
+  "approval_status": "DRAFT",
+  "status": "FROZEN",
+  "execution_stage": "CONFIRM",
+  "range_m": {
+    "min": 1.0,
+    "max": 20.0
+  },
+  "calibration_distances_m": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    7.5,
+    10.0,
+    12.5,
+    15.0,
+    17.5,
+    20.0
+  ],
+  "check_distances_m": [
+    1.25,
+    2.5,
+    3.5,
+    4.5,
+    6.0,
+    8.5,
+    11.0,
+    13.5,
+    16.0,
+    18.5
+  ],
+  "control_return_distances_m": [
+    1.0,
+    5.0,
+    10.0,
+    20.0
+  ],
+  "min_repeats_per_condition": 30,
+  "order": [
+    "ASCENDING",
+    "DESCENDING",
+    "RANDOMIZED_BLOCKS"
+  ],
+  "randomization_seed_reference": "SIM-SEED-REFERENCE-NOT-AN-EXPERIMENT",
+  "acceptance_references": [
+    "doors/csv/verification_cases.csv#EXP-M1-002",
+    "docs/06-verification/first-experiments.md#3-exp-m1-002--диапазон-и-исследовательская-оценка-смещения"
+  ],
+  "invalidity_criteria": [
+    "CHECK data influenced a correction or threshold",
+    "reference or configuration changed without a new frozen identity",
+    "required raw or environment evidence is incomplete"
+  ],
+  "outlier_rule": "No automatic statistical deletion; preserve primary analysis and document any justified exclusion.",
+  "analysis": {
+    "analysis_id": "AN-SIM-M1-RESEARCH-1",
+    "script_uri": "tools/m1_evidence.py",
+    "script_sha256": "15573a8ac54eb63f1fad75954e2d258cff53eda04cbc69e030df8e461b2a4887",
+    "method": "RESEARCH_STATS_ONLY",
+    "research_only": true,
+    "formal_decision": "NOT_EVALUATED",
+    "check_data_for_fitting": false
+  },
+  "freeze_hash": "a61811e1f7702dfdf1ff5de4edadd4b5a61d61f0a2851b6358284c008185fe45"
+}
