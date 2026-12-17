@@ -15,7 +15,7 @@ Issues #7 и #5 не должны закрываться только из-за 
 |---|---|---|---|
 | AUD-C-001 — нет критерия здания | Добавлены SYS-026/027/028; VC-REG-001 принимает RMS 20 мм, max 50 мм и `U_reg(k=2)` на замороженных check points | `system_requirements.csv`, `verification_cases.csv`, `semantic-coverage.md` | Design ready for review; значения TBC и эксперимент не выполнен |
 | AUD-C-002 — неполное покрытие STK | Добавлены SYS-029…044 и STK-013; покрыты FOV, шаг, время, полнота, транспортировка, периодический контроль, электробезопасность, ЭМС и нелазерные риски | 13 STK / 44 SYS; матрица покрытия | Design ready for review; числовые TBD остаются |
-| AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновленный M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
+| AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновлённый M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
 | Фазы SYS-002/VC-SAF/CFG/SCAN | M1-исследования отделены от M2-приёмки; motion M3, CFG и SCAN разделены по фазам | 35 процедур; due-phase validator | Проверено структурно |
 
 ## 3. Issue #5 — Safety/TRR

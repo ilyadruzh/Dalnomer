@@ -58,7 +58,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 
 - 10/10 synthetic raw/transport cases классифицируются; все не-clean faults запрещают release;
 - 12 calibration distances, 10 check distances и 4 control returns проходят synthetic holdout-анализ;
-- 13 JSON Schemas и 10 examples проходят schema validation;
+- 16 JSON Schemas и 11 examples проходят schema validation;
 - 38 новых M1 baseline/mutation tests; всего 95 tests в репозитории;
 - synthetic полный TRR имеет валидный логический путь, но operational TRR отклоняет его synthetic markers;
 - текущий record согласован с `TRR_NOT_READY` и `laser_permit=false`;
