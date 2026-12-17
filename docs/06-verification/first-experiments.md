@@ -1,6 +1,6 @@
 # Первые лабораторные эксперименты
 
-**Версия:** 0.2-draft, 2026-12-17.  
+**Версия:** 0.3-draft, 2026-12-17.  
 Все процедуры `Planned`; результаты отсутствуют. Числа с `TBC` утверждаются до TRR.
 
 ## 1. Общий протокол
@@ -108,3 +108,13 @@
 `EXP ID → run ID → requirement baseline → configuration → setup photos/diagram → reference certificate → raw hashes → environment → protocol deviations → analysis script/version → statistics/U → nonconformities → independent decision`.
 
 Решение `Passed` допускается только при выполнении заранее утверждённого критерия и действительности испытания. Отчёт о несоответствии остаётся связанным с требованием и запускает анализ влияния.
+
+## 10. Методические процедуры и независимая истина
+
+- Общие DOE и raw-поля: `ground-truth-and-data.md` (DAL-DOE-001).
+- Готовый модуль A: `track-a-cots.md` — EXP-A-M1-001/002 и EXP-A-M2-001.
+- Собственный фазовый тракт B: `track-b-phase.md` — EXP-B-M1-001/002/003, EXP-B-M2-001 и EXP-B-HIL-001.
+- Независимые инъекции: `fault-injection-catalogue.md` и `doors/csv/fault_injection_catalogue.csv` — 30 случаев с явной независимой истиной.
+- Ковариации, `U_X/U_Y/U_Z`, `U_reg` и Pass/Fail/Indeterminate: `../03-budgets/measurement-uncertainty-plan.md`.
+
+Общие процедуры выше не заменяют method-specific тесты B для wrap boundaries, coarse/fine unwrap, циклической ошибки, jitter, ADC/TDC INL и fixed-point/HIL.

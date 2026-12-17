@@ -16,7 +16,7 @@ Issues #7 и #5 не должны закрываться только из-за 
 | AUD-C-001 — нет критерия здания | Добавлены SYS-026/027/028; VC-REG-001 принимает RMS 20 мм, max 50 мм и `U_reg(k=2)` на замороженных check points | `system_requirements.csv`, `verification_cases.csv`, `semantic-coverage.md` | Design ready for review; значения TBC и эксперимент не выполнен |
 | AUD-C-002 — неполное покрытие STK | Добавлены SYS-029…044 и STK-013; покрыты FOV, шаг, время, полнота, транспортировка, периодический контроль, электробезопасность, ЭМС и нелазерные риски | 13 STK / 44 SYS; матрица покрытия | Design ready for review; числовые TBD остаются |
 | AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновлённый M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
-| Фазы SYS-002/VC-SAF/CFG/SCAN | M1-исследования отделены от M2-приёмки; motion M3, CFG и SCAN разделены по фазам | 27 процедур; due-phase validator | Проверено структурно |
+| Фазы SYS-002/VC-SAF/CFG/SCAN | M1-исследования отделены от M2-приёмки; motion M3, CFG и SCAN разделены по фазам | 35 процедур; due-phase validator | Проверено структурно |
 
 ## 3. Issue #5 — Safety/TRR
 
@@ -32,6 +32,7 @@ Issues #7 и #5 не должны закрываться только из-за 
 ```bash
 python3 tools/validate_traceability.py
 python3 tools/validate_srr_safety.py
+python3 tools/validate_metrology_procedures.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 python3 -m json.tool data/schemas/point-record-v0.1.json >/dev/null
 ```
@@ -46,16 +47,17 @@ python3 -m json.tool data/schemas/point-record-v0.1.json >/dev/null
 - 20 truth-table векторов;
 - запрет небезопасной формулировки и универсального `SERVICE_AUTHORIZED`;
 - наличие raw-to-archive и независимых safety-выходов;
-- отклонение намеренно повреждённых truth vector, hazard link, phase, threshold и semantic child.
+- отклонение намеренно повреждённых truth vector, hazard link, phase, threshold и semantic child;
+- allocations и fault injection с независимой истиной, method-specific процедуры и decision rules (см. `remediation-metrology-procedures.md`).
 
 Эти проверки не заменяют смысловой SRR, DOORS import, HIL, аппаратные fault injection и метрологическую приёмку.
 
 ## 5. Оставшиеся блокеры
 
 1. **#3:** ответы заказчика и доступная измерительная база.
-2. **#4:** measurand, ковариации, decision rules, allocations и оптические модели.
+2. **#4:** подготовлены measurand, ковариации, decision rules, allocations и оптические модели; требуется независимый metrology review.
 3. **#6:** trade study, coordinate model, data architecture и PDR/component selection.
-4. **#8:** исполняемые method-specific процедуры A/B и fault-injection catalogue.
+4. **#8:** подготовлены method-specific процедуры A/B и fault-injection catalogue; требуются TRR и фактические результаты.
 5. **#9:** TBD register, полный DOORS/QA и ложные PASS общего валидатора.
 6. **#2:** GitHub Actions после предоставления workflow scope.
 7. Назначение независимых рецензентов, CCB и Safety Lead.
