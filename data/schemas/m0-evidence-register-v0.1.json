@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "m0-evidence-register-v0.1.json",
+  "title": "M0 decision and gate evidence register v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "subject_id", "source_type", "uri", "sha256", "applicability", "owner", "independent_review"],
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^EVD-[A-Z0-9-]+$"},
+          "subject_id": {"type": "string", "minLength": 1},
+          "source_type": {"enum": ["CUSTOMER_DECISION", "MANUFACTURER", "CALC", "SIM", "EXP", "CONF", "GATE_REVIEW"]},
+          "uri": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "applicability": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "independent_review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["decision", "reviewer_id", "reviewed_at", "review_reference"],
+            "properties": {
+              "decision": {"enum": ["PENDING", "APPROVED", "REJECTED"]},
+              "reviewer_id": {"type": ["string", "null"]},
+              "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+              "review_reference": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1.0",
+  "gate_id": "M1-TRR",
+  "baseline_commit": null,
+  "m0_gate": "NOT_READY",
+  "gates": [
+    {
+      "gate_id": "G1-01",
+      "status": "BLOCKED",
+      "preparation_refs": ["docs/00-governance/control-gates.md#3-m0--srr"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-02",
+      "status": "PLANNED",
+      "preparation_refs": ["doors/csv/verification_cases.csv#VC-SAF-001", "doors/csv/verification_cases.csv#VC-SAF-003", "doors/csv/verification_cases.csv#VC-SAF-004"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-03",
+      "status": "BLOCKED",
+      "preparation_refs": ["docs/07-safety/initial-risk-and-hazard-log.md"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-04",
+      "status": "PLANNED",
+      "preparation_refs": ["data/safety/safety-truth-table.csv", "docs/07-safety/safety-concept-and-truth-table.md"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-05",
+      "status": "PLANNED",
+      "preparation_refs": ["doors/csv/fault_injection_catalogue.csv", "docs/06-verification/fault-injection-catalogue.md"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-06",
+      "status": "PLANNED",
+      "preparation_refs": ["tools/validate_m1_readiness.py", "data/schemas/raw-packet-v0.1.json"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-07",
+      "status": "BLOCKED",
+      "preparation_refs": ["docs/06-verification/first-experiments.md#2-exp-m1-001--квалификация-независимой-базы"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-08",
+      "status": "PLANNED",
+      "preparation_refs": ["docs/06-verification/m1-trr-and-dry-run.md", "data/schemas/m1-doe-freeze-v0.1.json"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-09",
+      "status": "BLOCKED",
+      "preparation_refs": ["doors/csv/hazard_links.csv", "doors/csv/risks.csv"],
+      "result_ids": []
+    },
+    {
+      "gate_id": "G1-10",
+      "status": "BLOCKED",
+      "preparation_refs": ["docs/06-verification/m1-trr-and-dry-run.md#9-критерии-остановки-и-повторного-допуска"],
+      "result_ids": []
+    }
+  ],
+  "overall_decision": "NOT_READY",
+  "laser_permit": false,
+  "approvals": [],
+  "blocking_issue_ids": ["ISSUE-1", "ISSUE-2", "ISSUE-3"]
+}

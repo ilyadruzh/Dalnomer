@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "raw-packet-v0.1.json",
+  "title": "M1 raw transport packet v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "run_id",
+    "experiment_id",
+    "track",
+    "sequence",
+    "timestamp_ns",
+    "configuration",
+    "payload_encoding",
+    "payload",
+    "crc32",
+    "raw_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "packet_id": {"type": "string", "pattern": "^PKT-[A-Z0-9-]+$"},
+    "run_id": {"type": "string", "pattern": "^RUN-[A-Z0-9-]+$"},
+    "experiment_id": {"type": "string", "pattern": "^(EXP|VC)-[A-Z0-9-]+$"},
+    "track": {"enum": ["A", "B", "C"]},
+    "sequence": {"type": "integer", "minimum": 0},
+    "timestamp_ns": {"type": "integer", "minimum": 0},
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fpga_version",
+        "software_version",
+        "configuration_version",
+        "calibration_version",
+        "frame_conventions_version",
+        "config_hash",
+        "doe_freeze_hash"
+      ],
+      "properties": {
+        "fpga_version": {"type": "string", "minLength": 1},
+        "software_version": {"type": "string", "minLength": 1},
+        "configuration_version": {"type": "string", "minLength": 1},
+        "calibration_version": {"type": "string", "minLength": 1},
+        "frame_conventions_version": {"type": "string", "minLength": 1},
+        "config_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "doe_freeze_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "payload_encoding": {"const": "JSON_CANONICAL_V1"},
+    "payload": {"type": "object"},
+    "crc32": {"type": "string", "pattern": "^[a-f0-9]{8}$"},
+    "raw_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

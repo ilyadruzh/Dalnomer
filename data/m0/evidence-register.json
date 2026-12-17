@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0",
+  "evidence": [
+    {
+      "evidence_id": "EVD-CUSTOMER-Q-001",
+      "subject_id": "Q-001-JURISDICTION",
+      "source_type": "CUSTOMER_DECISION",
+      "uri": "conversation://m0-inputs/2026-12-17/q-001-jurisdiction",
+      "sha256": "846cd52d52f7c2b8d8ef63c2865d99d4f1aa33ff98229825c77ef69e4d0fba54",
+      "applicability": "Применение и испытания в России и Дубае (ОАЭ); нормативная матрица по фактической площадке",
+      "owner": "Заказчик",
+      "independent_review": {
+        "decision": "PENDING",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "review_reference": null
+      }
+    },
+    {
+      "evidence_id": "EVD-CUSTOMER-Q-002",
+      "subject_id": "Q-002-INDOOR",
+      "source_type": "CUSTOMER_DECISION",
+      "uri": "conversation://m0-inputs/2026-12-17/q-002-indoor",
+      "sha256": "403390d9519f514ca8407353705c66ce89f7a2282cf59afd4d313f76ea68513d",
+      "applicability": "Внутренний вариант; проектная цель заказчика, требующая нового feasibility/budget review",
+      "owner": "Заказчик",
+      "independent_review": {
+        "decision": "PENDING",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "review_reference": null
+      }
+    },
+    {
+      "evidence_id": "EVD-CUSTOMER-Q-003",
+      "subject_id": "Q-003-RANGE",
+      "source_type": "CUSTOMER_DECISION",
+      "uri": "conversation://m0-inputs/2026-12-17/q-003-range",
+      "sha256": "e2f0a082d2fb1c8301450788b9718ebbb6ca9f4fa0a5d526d774d887ac053def",
+      "applicability": "Предельное значение |bias| для дальности; условия и независимая проверка определяются до EXP-M2-001; не подтверждённая характеристика",
+      "owner": "Заказчик",
+      "independent_review": {
+        "decision": "PENDING",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "review_reference": null
+      }
+    },
+    {
+      "evidence_id": "EVD-CUSTOMER-Q-004",
+      "subject_id": "Q-004-M1-SURFACES",
+      "source_type": "CUSTOMER_DECISION",
+      "uri": "conversation://m0-inputs/2026-12-17/q-004-m1-surfaces",
+      "sha256": "30f59cc2b3a1903876ef76f29ef473d1a7c899f84b4021f96cfa620639bd34b5",
+      "applicability": "Обязательные классы сценариев M1; не гарантия измеримости любой поверхности; оптические свойства и геометрия фиксируются по классам",
+      "owner": "Заказчик",
+      "independent_review": {
+        "decision": "PENDING",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "review_reference": null
+      }
+    },
+    {
+      "evidence_id": "EVD-CUSTOMER-Q-012",
+      "subject_id": "Q-012-M1-REFERENCE",
+      "source_type": "CUSTOMER_DECISION",
+      "uri": "conversation://m0-inputs/2026-12-17/q-012-m1-reference",
+      "sha256": "a03dc4e1b3da8a47f739278fabdccf45acb8b18149e089db0169fc921616d96f",
+      "applicability": "Доступной базы нет; создаётся собственная независимая база с обязательной внешней калибровкой и квалификацией",
+      "owner": "Заказчик",
+      "independent_review": {
+        "decision": "PENDING",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "review_reference": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "packet_id": "PKT-SIM-0000",
+  "run_id": "RUN-SIM-M1",
+  "experiment_id": "VC-DATA-001",
+  "track": "A",
+  "sequence": 0,
+  "timestamp_ns": 1000000,
+  "configuration": {
+    "fpga_version": "SIM-FPGA-NOT-HARDWARE",
+    "software_version": "SIM-SOFTWARE",
+    "configuration_version": "CFG-SIM-M1",
+    "calibration_version": "CAL-SIM-NOT-CALIBRATED",
+    "frame_conventions_version": "FRAMES-SIM-1",
+    "config_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "doe_freeze_hash": "a61811e1f7702dfdf1ff5de4edadd4b5a61d61f0a2851b6358284c008185fe45"
+  },
+  "payload_encoding": "JSON_CANONICAL_V1",
+  "payload": {
+    "raw_range_m": 1.0,
+    "amplitude": 100,
+    "note": "SIM fixture; not a measurement"
+  },
+  "crc32": "0683e849",
+  "raw_hash": "9935eef29627a8db11da2d344da6c6163b3cd1f441a889be6f5fad840ffc34cf"
+}

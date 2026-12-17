@@ -1,0 +1,198 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "RUN-TEST-1",
+  "experiment_id": "EXP-B-M1-003",
+  "track": "A",
+  "station": {
+    "station_id": "ST-TEST",
+    "frame_conventions": {
+      "right_handed": true,
+      "x_axis": "FORWARD",
+      "y_axis": "LEFT",
+      "z_axis": "UP",
+      "angle_order": "AZIMUTH_THEN_ELEVATION",
+      "azimuth_positive": "X_TO_Y",
+      "elevation_positive": "X_TO_Z",
+      "encoder_sign_azimuth": 1,
+      "encoder_sign_elevation": 1,
+      "encoder_zero_azimuth_rad": 0.0,
+      "encoder_zero_elevation_rad": 0.0,
+      "coordinate_units": "M",
+      "frame_conventions_version": "FRAMES-TEST-1"
+    },
+    "timebase": {
+      "epoch": "2026-01-01T00:00:00Z",
+      "timescale": "UTC",
+      "clock_id": "CLK-TEST",
+      "timestamp_event": "TRIGGER",
+      "synchronization_status": "SYNCED",
+      "timestamp_uncertainty_ns": 10,
+      "source_reference_id": "EQ-TEST-001"
+    },
+    "calibration_version": "CAL-TEST-1",
+    "mechanical_configuration": {
+      "boresight_version": "BORE-TEST-1",
+      "lever_arm_version": "LEVER-TEST-1",
+      "azimuth_range_deg": {
+        "min": -180.0,
+        "max": 180.0
+      },
+      "elevation_range_deg": {
+        "min": -30.0,
+        "max": 90.0
+      },
+      "encoder_model": "TEST-ENCODER",
+      "mechanical_limits": [
+        "SOFTWARE_STOP",
+        "HARD_STOP"
+      ]
+    }
+  },
+  "environment": {
+    "temperature_module_c": 20.0,
+    "temperature_target_c": 20.1,
+    "temperature_reference_c": 20.0,
+    "supply_v": 12.0,
+    "supply_current_a": 0.5,
+    "illumination_value": 100.0,
+    "illumination_unit": "LUX",
+    "illumination_spectrum_ref": "TEST-SPECTRUM-1",
+    "incidence_angle_rad": 0.0,
+    "surface_id": "SURF-TEST-MATTE"
+  },
+  "reference_instruments": [
+    {
+      "instrument_id": "EQ-TEST-001",
+      "manufacturer": "TEST-LAB",
+      "model": "TEST-RANGER",
+      "serial_number": "SN-TEST-001",
+      "certificate": {
+        "certificate_id": "CERT-TEST-001",
+        "uri": "test://certificate/1",
+        "issued_at": "2026-01-01",
+        "valid_until": "2027-01-01",
+        "reference_standard": "TEST-LENGTH-STANDARD"
+      },
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "MM",
+        "k": 2.0,
+        "distribution": "NORMAL"
+      },
+      "traceability": "ACCREDITED_LAB"
+    }
+  ],
+  "configuration": {
+    "fpga_version": "FPGA-TEST-1",
+    "software_version": "SW-TEST-1",
+    "configuration_version": "CFG-TEST-1",
+    "calibration_version": "CAL-TEST-1",
+    "frame_conventions_version": "FRAMES-TEST-1",
+    "config_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "doe_freeze_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "timebase": {
+    "epoch": "2026-01-01T00:00:00Z",
+    "timescale": "UTC",
+    "clock_id": "CLK-TEST",
+    "timestamp_event": "TRIGGER",
+    "synchronization_status": "SYNCED",
+    "timestamp_uncertainty_ns": 10,
+    "source_reference_id": "EQ-TEST-001"
+  },
+  "point_records": [
+    {
+      "schema_version": "0.2.0",
+      "measurement_id": "POINT-TEST-1",
+      "track": "A",
+      "station_id": "ST-TEST",
+      "point_index": 0,
+      "range_m": 10.0,
+      "azimuth_rad": 0.0,
+      "elevation_rad": 0.0,
+      "x_m": 10.0,
+      "y_m": 0.0,
+      "z_m": 0.0,
+      "signal_amplitude": 100.0,
+      "amplitude_unit": "ADC_LSB",
+      "signal_quality": 1.0,
+      "temperature_c": 20.0,
+      "timebase": {
+        "epoch": "2026-01-01T00:00:00Z",
+        "timescale": "UTC",
+        "clock_id": "CLK-TEST",
+        "timestamp_event": "TRIGGER",
+        "synchronization_status": "SYNCED",
+        "timestamp_uncertainty_ns": 10,
+        "source_reference_id": "EQ-TEST-001"
+      },
+      "valid": true,
+      "validity_flags": [],
+      "calibration_version": "CAL-TEST-1",
+      "fpga_version": "FPGA-TEST-1",
+      "software_version": "SW-TEST-1",
+      "configuration_version": "CFG-TEST-1",
+      "raw_reference": "test://raw/point/1"
+    }
+  ],
+  "registration": {
+    "registration_version": "REG-TEST-1",
+    "station_transforms": [
+      {
+        "station_id": "ST-TEST",
+        "translation_m": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_norm": 1.0
+      }
+    ],
+    "target_ids": [
+      "TGT-001",
+      "TGT-002",
+      "TGT-003"
+    ],
+    "check_point_ids": [
+      "CHK-001",
+      "CHK-002",
+      "CHK-003"
+    ],
+    "covariance": {
+      "matrix_uri": "test://covariance/registration",
+      "reference_covariance_uri": "test://covariance/reference",
+      "model_covariance_uri": "test://covariance/model"
+    },
+    "metrics": {
+      "rms_3d_mm": 10.0,
+      "max_error_mm": 20.0,
+      "u_reg": [
+        {
+          "axis": "X",
+          "expanded_uncertainty_mm": 5.0,
+          "k": 2.0
+        },
+        {
+          "axis": "Y",
+          "expanded_uncertainty_mm": 6.0,
+          "k": 2.0
+        },
+        {
+          "axis": "Z",
+          "expanded_uncertainty_mm": 7.0,
+          "k": 2.0
+        }
+      ]
+    },
+    "decision": "NOT_EVALUATED"
+  },
+  "raw_reference": "test://raw/run/1",
+  "valid": true,
+  "validity_flags": []
+}

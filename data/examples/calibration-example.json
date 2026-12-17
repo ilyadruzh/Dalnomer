@@ -1,0 +1,31 @@
+{
+  "calibration_version": "CAL-TEST-1",
+  "method": "MULTI_FREQUENCY_PHASE",
+  "applicability": {
+    "range_m": {
+      "min": 1.0,
+      "max": 20.0
+    },
+    "amplitude_unit": "ADC_LSB",
+    "temperature_c": {
+      "min": 15.0,
+      "max": 30.0
+    },
+    "supply_v": {
+      "min": 11.0,
+      "max": 13.0
+    },
+    "incidence_angle_rad": {
+      "min": 0.0,
+      "max": 1.0471975512
+    },
+    "surface_ids": [
+      "SURF-TEST-MATTE"
+    ]
+  },
+  "parameter_covariance_uri": "test://covariance/calibration",
+  "uncertainty_model_uri": "test://model/uncertainty",
+  "calibration_set_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "check_set_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "status": "ACTIVE"
+}

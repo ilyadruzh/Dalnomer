@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "registration-envelope-v0.1.json",
+  "title": "Registration envelope v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registration_version",
+    "station_transforms",
+    "target_ids",
+    "check_point_ids",
+    "covariance",
+    "metrics",
+    "decision"
+  ],
+  "properties": {
+    "registration_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_transforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "station_id",
+          "translation_m",
+          "quaternion_wxyz",
+          "quaternion_norm"
+        ],
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "pattern": "^ST-[A-Z0-9-]+$"
+          },
+          "translation_m": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "quaternion_wxyz": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "quaternion_norm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "target_ids": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^TGT-[A-Z0-9-]+$"
+      }
+    },
+    "check_point_ids": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CHK-[A-Z0-9-]+$"
+      }
+    },
+    "covariance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "matrix_uri",
+        "reference_covariance_uri",
+        "model_covariance_uri"
+      ],
+      "properties": {
+        "matrix_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_covariance_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_covariance_uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rms_3d_mm",
+        "max_error_mm",
+        "u_reg"
+      ],
+      "properties": {
+        "rms_3d_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_error_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "u_reg": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axis",
+              "expanded_uncertainty_mm",
+              "k"
+            ],
+            "properties": {
+              "axis": {
+                "enum": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "expanded_uncertainty_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "k": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INDETERMINATE",
+        "NOT_EVALUATED"
+      ]
+    }
+  }
+}
