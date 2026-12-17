@@ -4,41 +4,169 @@
   "title": "Measurement run envelope v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "run_id", "experiment_id", "track", "station", "environment", "reference_instruments", "configuration", "timebase", "point_records", "raw_reference", "valid", "validity_flags"],
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment_id",
+    "track",
+    "station",
+    "environment",
+    "reference_instruments",
+    "configuration",
+    "timebase",
+    "point_records",
+    "raw_reference",
+    "valid",
+    "validity_flags"
+  ],
   "properties": {
-    "schema_version": {"const": "0.1.0"},
-    "run_id": {"type": "string", "pattern": "^RUN-[A-Z0-9-]+$"},
-    "experiment_id": {"type": "string", "pattern": "^(EXP|VC)-[A-Z0-9-]+$"},
-    "track": {"enum": ["A", "B", "C"]},
-    "station": {"$ref": "station-envelope-v0.1.json"},
-    "environment": {"$ref": "environment-envelope-v0.1.json"},
-    "reference_instruments": {"type": "array", "minItems": 1, "items": {"$ref": "reference-instrument-v0.1.json"}},
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[A-Z0-9-]+$"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^(EXP|VC)-[A-Z0-9-]+$"
+    },
+    "track": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "station": {
+      "$ref": "station-envelope-v0.1.json"
+    },
+    "environment": {
+      "$ref": "environment-envelope-v0.1.json"
+    },
+    "reference_instruments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "reference-instrument-v0.1.json"
+      }
+    },
     "configuration": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fpga_version", "software_version", "configuration_version", "calibration_version", "frame_conventions_version", "config_hash", "doe_freeze_hash"],
+      "required": [
+        "fpga_version",
+        "software_version",
+        "configuration_version",
+        "calibration_version",
+        "frame_conventions_version",
+        "config_hash",
+        "doe_freeze_hash"
+      ],
       "properties": {
-        "fpga_version": {"type": "string", "minLength": 1},
-        "software_version": {"type": "string", "minLength": 1},
-        "configuration_version": {"type": "string", "minLength": 1},
-        "calibration_version": {"type": "string", "minLength": 1},
-        "frame_conventions_version": {"type": "string", "minLength": 1},
-        "config_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "doe_freeze_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "fpga_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "software_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_conventions_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "doe_freeze_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
-    "timebase": {"$ref": "metadata-timebase-v0.1.json"},
-    "point_records": {"type": "array", "minItems": 1, "items": {"$ref": "point-record-v0.2.json"}},
-    "registration": {"$ref": "registration-envelope-v0.1.json"},
-    "raw_reference": {"type": "string", "minLength": 1},
-    "valid": {"type": "boolean"},
-    "validity_flags": {"type": "array", "uniqueItems": true, "items": {"enum": ["LOW_SNR", "SATURATION", "MIXED_PIXEL", "RANGE_AMBIGUITY", "ARITHMETIC_OVERFLOW", "TIMESTAMP_INVALID", "MOTION_INVALID", "CALIBRATION_INVALID", "OUT_OF_ENVELOPE", "PACKET_LOSS", "OTHER"]}}
+    "timebase": {
+      "$ref": "metadata-timebase-v0.1.json"
+    },
+    "point_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "point-record-v0.2.json"
+      }
+    },
+    "registration": {
+      "$ref": "registration-envelope-v0.1.json"
+    },
+    "raw_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "validity_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "LOW_SNR",
+          "SATURATION",
+          "MIXED_PIXEL",
+          "RANGE_AMBIGUITY",
+          "ARITHMETIC_OVERFLOW",
+          "TIMESTAMP_INVALID",
+          "MOTION_INVALID",
+          "CALIBRATION_INVALID",
+          "OUT_OF_ENVELOPE",
+          "PACKET_LOSS",
+          "OTHER"
+        ]
+      }
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"valid": {"const": true}}, "required": ["valid"]},
-      "then": {"properties": {"validity_flags": {"maxItems": 0}, "timebase": {"properties": {"synchronization_status": {"const": "SYNCED"}}}},
-      "else": {"properties": {"validity_flags": {"minItems": 1}}}
+      "if": {
+        "properties": {
+          "valid": {
+            "const": true
+          }
+        },
+        "required": [
+          "valid"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validity_flags": {
+            "maxItems": 0
+          },
+          "timebase": {
+            "properties": {
+              "synchronization_status": {
+                "const": "SYNCED"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "validity_flags": {
+            "minItems": 1
+          }
+        }
+      }
     }
   ]
 }
