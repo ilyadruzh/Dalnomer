@@ -1,7 +1,7 @@
 # Control gates и правила верификационных переходов
 
 **ID:** DAL-GATE-001  
-**Версия:** 0.3-draft  
+**Версия:** 0.4-draft  
 **Дата:** 2026-12-17  
 **Связи:** issue #7, AUD-C-001…C-003
 
@@ -45,7 +45,7 @@
 | G0-06 | Measurand, covariance и decision rules согласованы | issue #4 и metrology review | Подготовлено для review; независимое утверждение отсутствует, блокирует SRR |
 | G0-07 | DOORS-словари и иерархии согласованы | issue #9 и import review | Подготовлено для review; пробный импорт и независимое утверждение отсутствуют, блокирует формальный baseline |
 | G0-08 | Эталонная стратегия и доступная база подтверждены | Q-012/Q-017, EXP-M1-001 plan и inventory | **Открыто** |
-| G0-09 | Все mutation-тесты и смысловые проверки проходят | Отчёты валидации и issues #8/#9 | 30 baseline/mutation tests PASS; CI и независимый review открыты |
+| G0-09 | Все mutation-тесты и смысловые проверки проходят | Отчёты валидации и issues #8/#9 | 68 baseline/mutation tests PASS; CI и независимый review открыты |
 | G0-10 | CCB, владельцы и независимые рецензенты назначены | Протокол назначения | **Открыто** |
 
 ### 3.2. Решение M0
@@ -70,6 +70,8 @@
 | G1-08 | Процедуры M1 исполняемы и утверждены до серии | TRR package, DOE, setup, acceptance, invalidity |
 | G1-09 | Все residual safety risks приняты уполномоченными лицами | Подписанный hazard log; High = 0 |
 | G1-10 | Зона, персонал, E-stop, остановка и повторная авторизация готовы | Осмотр, drill и подписи Safety Lead |
+
+Машинная форма gate record и обязательный состав процедур определены в [`../06-verification/m1-trr-and-dry-run.md`](../06-verification/m1-trr-and-dry-run.md). `overall_decision=PASS` не является самостоятельным доказательством: валидатор вычисляет решение из G1, result register, `verification_cases.csv`, safety TBD, residual decisions/risks и четырёх раздельных approvals. Synthetic IDs и `evidence_class=SIM` не авторизуют TRR.
 
 ### 4.2. Запрет условного включения
 

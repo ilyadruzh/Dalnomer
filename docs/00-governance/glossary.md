@@ -1,7 +1,7 @@
 # Glossary проекта
 
-**Версия:** 0.4-draft, 2026-12-17  
-**Связи:** issue #6, AUD-L-002
+**Версия:** 0.5-draft, 2026-12-17  
+**Связи:** issues #1 и #6, AUD-L-002
 
 ## 1. Safety-сигналы
 
@@ -53,6 +53,12 @@
 | `calibration set` | Набор для оценки поправки и её параметров, не для независимого доказательства |
 | `holdout/check set` | Заранее отделённый набор для проверки замороженной модели без повторной подгонки |
 | `result_id` | Идентификатор конкретного действительного результата с конфигурацией и raw |
+| `raw packet` | Исходный пакет до калибровки/XYZ с sequence, timestamp, полной конфигурацией, CRC-32 и SHA-256 |
+| `release_permitted` | Программное разрешение выпустить run после integrity checks; не является laser permit или метрологическим PASS |
+| `DOE freeze` | Неизменяемый manifest ролей, условий, acceptance/invalidity и analysis version; `FROZEN` не означает `APPROVED` |
+| `freeze_hash` | SHA-256 canonical DOE без самого поля hash; изменение требует нового freeze |
+| `result register` | Реестр фактических TRR-результатов с raw/config/report и independent review; перекрёстно сверяется с verification cases |
+| `computed_decision` | TRR-решение, вычисленное из доказательств и блокеров, а не скопированное из заявленного `overall_decision` |
 | `INDETERMINATE` | Решение невозможно по принятой модели/неопределённости; не является PASS или FAIL |
 
 ## 4. Геометрия

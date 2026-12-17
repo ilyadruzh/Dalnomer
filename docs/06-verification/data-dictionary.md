@@ -1,8 +1,8 @@
 # Data Dictionary и модель измерительных конвертов
 
 **ID:** DAL-DATA-001  
-**Версия:** 0.4-draft, 2026-12-17  
-**Связи:** issue #6, AUD-M-007
+**Версия:** 0.5-draft, 2026-12-17  
+**Связи:** issues #1 и #6, AUD-M-007
 
 ## 1. Иерархия данных
 
@@ -26,8 +26,12 @@ Measurement Run
 - `reference-instrument-v0.1.json` — сертификат, прослеживаемость и неопределённость.
 - `registration-envelope-v0.1.json` — станции, мишени, check points, ковариации и метрики.
 - `metadata-timebase-v0.1.json` — эпоха, шкала, clock, событие и синхронизация.
+- `raw-packet-v0.1.json` — исходный транспортный пакет M1 с sequence, полной конфигурацией, CRC-32 и SHA-256.
+- `m1-doe-freeze-v0.1.json` — calibration/check/control роли, acceptance/invalidity, analysis version и freeze hash.
+- `trr-result-register-v0.1.json` — действительные результаты, raw/config/report и independent review для TRR.
+- `trr-gate-record-v0.1.json` — G1-01…G1-10, approvals, вычисляемое решение и запрет излучения.
 
-Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями.
+Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями. Исключение `trr-gate-record-example.json` содержит текущий `NOT_READY` статус без результатов. Фактический `data/trr/result-register.json` пуст; synthetic TRR PASS существует только в памяти mutation tests и не сохраняется как экспериментальное свидетельство.
 
 ## 2. Обязательная семантика
 
@@ -109,12 +113,16 @@ Measurement Run
 
 ```bash
 python3 tools/validate_data_schemas.py
+python3 tools/validate_m1_readiness.py
 ```
 
 Проверка включает:
 
 1. Meta-validation всех JSON Schema по Draft 2020-12.
 2. Регистрацию схем и разрешение `$ref`.
-3. Положительные примеры всех 7 конвертов.
+3. Положительные примеры всех 10 конвертов и пустой фактический TRR result register.
 4. Негативные тесты: `UNKNOWN track`, неверный timestamp event/sync, неверная эпоха, пересечение target/check, неверная норма quaternion и неверная калибровочная область.
 5. Координатные примеры поворотов и station-to-world из DAL-FRAMES-001.
+6. M1 sequence/CRC/SHA-256/config/timestamp faults, DOE/hash/holdout mutations и TRR evidence mutations из [`m1-trr-and-dry-run.md`](m1-trr-and-dry-run.md).
+
+`raw_hash` и CRC не являются подписью происхождения. `FROZEN` не означает `APPROVED`. TRR result register перекрёстно сверяется с `verification_cases.csv`, а решение вычисляется из доказательств, а не из вручную записанного `overall_decision`.
