@@ -45,7 +45,7 @@
 | G0-06 | Measurand, covariance и decision rules согласованы | issue #4 и metrology review | Подготовлено для review; независимое утверждение отсутствует, блокирует SRR |
 | G0-07 | DOORS-словари и иерархии согласованы | Q-014-DOORS-PRODUCT, issue #9 и import review | Подготовлено для review; ответ Q-014, пробный импорт и независимое утверждение отсутствуют |
 | G0-08 | Эталонная стратегия и доступная база подтверждены | Q-012-M1-REFERENCE, Q-017-M1-REFERENCE, EXP-M1-001 plan и inventory | **Открыто** |
-| G0-09 | Все mutation-тесты и смысловые проверки проходят | Отчёты валидации и issues #8/#9 | 95 baseline/mutation tests PASS; CI и независимый review открыты |
+| G0-09 | Все mutation-тесты и смысловые проверки проходят | Отчёты валидации и issues #8/#9 | 96 baseline/mutation tests PASS; CI и независимый review открыты |
 | G0-10 | CCB, владельцы и независимые рецензенты назначены | Q-013-TEAM и протокол назначения | **Открыто** |
 
 ### 3.2. Решение M0

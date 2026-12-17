@@ -1,9 +1,9 @@
 # Remediation record: исходные решения M0/SRR #3
 
-**Версия:** 0.1-draft  
+**Версия:** 0.2-draft  
 **Дата:** 2026-12-17  
 **Связи:** PR #10, issue #3, DAL-M0-INPUT-001  
-**Статус:** машинная модель решений и gate logic готовы к review; ответы заказчика, доказательства и независимые approvals отсутствуют.
+**Статус:** получены 5 ответов `PROPOSED` с evidence hashes; независимые reviews и approvals отсутствуют.
 
 ## 1. Приоритет и граница
 
@@ -31,7 +31,19 @@ Issue #3 является следующим блокером после под�
 
 M0 не требует преждевременного Q-002-OUTDOOR, Q-004-FULL-ENVELOPE или Q-017-M5-NETWORK. Эти аспекты остаются обязательными для своих последующих gates и не исчезают из TBD register.
 
-## 4. Выполненные проверки
+## 4. Зарегистрированные ответы заказчика
+
+Получены и зарегистрированы 5 ответов `PROPOSED` с evidence hashes и `PENDING` reviews:
+
+- Q-001: Россия и Дубай, ОАЭ — требуется нормативная матрица двух юрисдикций;
+- Q-002-INDOOR: 100 м — требуется новый trade/energy/time/safety и 100-метровой базы;
+- Q-003-RANGE: 5 мм — требуется пересмотр `U_ref` и всего бюджета;
+- Q-004-M1-SURFACES: кирпич, дерево/растительность, вода, стекло и заросли — требуется ограниченная классами DOE без обещания измеримости любой поверхности;
+- Q-012-M1-REFERENCE: доступной базы нет; создаётся собственная с обязательной внешней калибровкой и квалификацией.
+
+Первоисточник и impact analysis находятся в `../00-governance/customer-decision-log.md`. Ответы не переведены в `ACCEPTED`, родительские TBD не закрыты, M0 остаётся непройденным.
+
+## 5. Выполненные проверки
 
 ```bash
 python3 tools/validate_traceability.py
@@ -49,15 +61,15 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 
 - 18 вопросов и 25 независимо проверяемых аспектов;
 - 16 JSON Schemas и 11 examples;
-- 27 новых M0 baseline/mutation tests; всего 95 tests;
-- текущие 25 аспектов остаются UNANSWERED, evidence register пуст;
+- 28 новых M0 baseline/mutation tests; всего 96 tests;
+- 20 аспектов остаются UNANSWERED, 5 — PROPOSED с 5 evidence records; все reviews PENDING;
 - полный synthetic M0 record проходит логику только в явно разрешённом self-test mode;
 - operational-валидатор отклоняет synthetic evidence, source-type mismatch, отсутствие reviews, незакрытые аспекты и approvals;
 - текущий record согласован с `M0_NOT_READY` и `m1_entry_authorized=false`; вычислено 19 blockers.
 
 Это software self-tests и текущий status validation, а не ответы заказчика, независимый SRR, CI или подтверждённые характеристики.
 
-## 5. Оставшиеся блокеры #3
+## 6. Оставшиеся блокеры #3
 
 1. Ответы по M0-аспектам и фактические документы с hashes.
 2. Независимые reviews каждого решения и каждого источника.
@@ -67,7 +79,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 6. Impact analysis и изменение требований/бюджетов/DOE после ответов.
 7. GitHub Actions после `workflow` scope #2.
 
-## 6. Решение по issue
+## 7. Решение по issue
 
 Issue #3 остаётся открытым. Наличие схемы и валидатора не закрывает ни один Q/TBD. Закрытие возможно только после фактических решений и независимых доказательств, либо после явно зарегистрированных блокирующих TBD с сохранением `M0_NOT_READY`.
 

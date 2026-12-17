@@ -1,6 +1,6 @@
 # Remediation record: PDR #6 и DOORS/QA #9
 
-**Версия:** 0.6-draft  
+**Версия:** 0.7-draft  
 **Дата:** 2026-12-17  
 **Связи:** PR #10, issues #6 и #9  
 **Статус:** архитектура, схемы и проверки готовы к review; аппаратные и метрологические результаты отсутствуют.
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | AUD-M-001 — TBD не управляются | 156 записей с owner, gate, closure evidence, status и полным покрытием всех CSV-вхождений | `tbd_register.csv` и validator | Закрытие значений по фактическим данным |
 | AUD-M-002 — несовместимая модель | Расширенный словарь `type`; разделены `verification_ids` и `child_requirement_ids`; approval/implementation/execution разделены | `doors-classic-model.md`, нормализованные CSV | Импорт в пробную базу DOORS Classic |
-| AUD-M-003 — ложные PASS | Полная проверка enums, phases, results, risks, TBD, schemas и 95 baseline/mutation tests | `validate_traceability.py`, `validate_data_schemas.py`, `validate_coordinate_model.py` | CI после workflow scope и независимый review |
+| AUD-M-003 — ложные PASS | Полная проверка enums, phases, results, risks, TBD, schemas и 96 baseline/mutation tests | `validate_traceability.py`, `validate_data_schemas.py`, `validate_coordinate_model.py` | CI после workflow scope и независимый review |
 
 ## 3. Проверки
 
@@ -41,7 +41,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 - 13 STK, 44 SYS, 35 процедур, 18 рисков, 114 связей;
 - 28 allocations и 30 инъекций;
 - 156 TBD/TBC записей: 130 OPEN_TBD, 22 OPEN_TBC, 4 OPEN_MIXED;
-- 95 baseline/mutation tests: пустые таблицы, неверный тип, Passed без результата, Deleted link, uncovered TBD, неверный риск-рейтинг и ранняя фаза отклоняются;
+- 96 baseline/mutation tests: пустые таблицы, неверный тип, Passed без результата, Deleted link, uncovered TBD, неверный риск-рейтинг и ранняя фаза отклоняются;
 - JSON Schema meta-validation и `$ref`: 16 схем, 11 примеров;
 - registration/check separation, quaternion normalization и coordinate rotation examples: PASS.
 

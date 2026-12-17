@@ -1,7 +1,7 @@
 # Data Dictionary и модель измерительных конвертов
 
 **ID:** DAL-DATA-001  
-**Версия:** 0.6-draft, 2026-12-17  
+**Версия:** 0.7-draft, 2026-12-17  
 **Связи:** issues #1, #3 и #6, AUD-M-007
 
 ## 1. Иерархия данных
@@ -34,7 +34,7 @@ Measurement Run
 - `m0-evidence-register-v0.1.json` — предметные источники решений и gate evidence с source type, hash и review.
 - `m0-gate-record-v0.1.json` — G0-01…G0-10, baseline, approvals и вычисляемый M0/M1-entry статус.
 
-Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями. Исключения `trr-gate-record-example.json` и `m0-gate-record-example.json` содержат текущие `NOT_READY` статусы без результатов. Фактические `data/trr/result-register.json` и `data/m0/evidence-register.json` пусты. `data/m0/question-decisions.json` содержит 25 UNANSWERED aspects; synthetic M0/M1 PASS существует только в памяти mutation tests и не сохраняется как свидетельство.
+Примеры находятся в `data/examples/` и являются синтетическими fixtures, а не измерениями. Исключения `trr-gate-record-example.json` и `m0-gate-record-example.json` содержат текущие `NOT_READY` статусы без результатов. `data/trr/result-register.json` пуст. `data/m0/evidence-register.json` содержит 5 ответов заказчика `PROPOSED` с PENDING reviews; `data/m0/question-decisions.json` — 20 UNANSWERED и 5 PROPOSED aspects. Synthetic M0/M1 PASS существует только в памяти mutation tests и не сохраняется как свидетельство.
 
 ## 2. Обязательная семантика
 
