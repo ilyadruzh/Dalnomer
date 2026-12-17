@@ -1,16 +1,16 @@
 # M0 исходные решения, доказательства и SRR gate
 
 **ID:** DAL-M0-INPUT-001  
-**Версия:** 0.1-draft, 2026-12-17  
+**Версия:** 0.2-draft, 2026-12-17  
 **Связи:** issue #3; Q-001…Q-018; G0-01…G0-10; M0-W01/W02/W07/W08  
-**Статус:** ответы заказчика и доказательства отсутствуют; `M0_NOT_READY`, `M1_ENTRY_AUTHORIZED=0`.
+**Статус:** получены 5 ответов `PROPOSED` с PENDING reviews; `M0_NOT_READY`, `M1_ENTRY_AUTHORIZED=0`.
 
 ## 1. Назначение
 
 Документ определяет, как закрывать исходные вопросы без превращения рабочих допущений в утверждённые требования. Машинные файлы:
 
 - `data/m0/question-decisions.json` — 18 вопросов и 25 независимо закрываемых аспектов;
-- `data/m0/evidence-register.json` — фактические доказательства и их независимые reviews; сейчас пуст;
+- `data/m0/evidence-register.json` — фактические доказательства и их независимые reviews;
 - `data/examples/m0-gate-record-example.json` — текущий M0/SRR record;
 - `tools/validate_m0_inputs.py` — схемная и семантическая проверка.
 
@@ -128,7 +128,7 @@ G0-04 и G0-08 намеренно требуют M0-аспекты, а не фо
 
 `M0_PASS` разрешает только вход в подготовку M1. Он не разрешает излучение. Для излучения требуется отдельный TRR с G1-01…G1-10, фактическим источником, AEL, зоной и аппаратным interlock.
 
-Текущий record содержит `baseline_commit=null`, пустой evidence register, отсутствие approvals, `overall_decision=M0_NOT_READY` и `m1_entry_authorized=false`. На дату версии: 25 UNANSWERED aspects и 19 вычисленных blockers, включая открытые ISSUE-2 и ISSUE-3.
+Текущий record содержит `baseline_commit=null`, отсутствие approvals, `overall_decision=M0_NOT_READY` и `m1_entry_authorized=false`. На дату версии: 20 UNANSWERED и 5 PROPOSED aspects с 5 evidence records, все reviews PENDING, 19 вычисленных blockers, включая открытые ISSUE-2 и ISSUE-3. Зарегистрированные ответы и последствия приведены в [`customer-decision-log.md`](customer-decision-log.md).
 
 ## 8. Классы источников
 
