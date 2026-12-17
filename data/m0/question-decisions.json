@@ -1,0 +1,299 @@
+{
+  "schema_version": "0.1.0",
+  "questions": [
+    {
+      "question_id": "Q-001",
+      "tbd_id": "TBD-139",
+      "question": "Какая страна применения и юрисдикция испытаний?",
+      "owner": "Заказчик",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-001-JURISDICTION",
+          "title": "Страна применения и юрисдикция",
+          "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-025", "SYS-044"],
+          "linked_case_ids": ["VC-SAF-001"],
+          "decision": {
+            "status": "UNANSWERED", "value": null, "units": null, "applicability": null,
+            "evidence_ids": [], "decided_by": null, "decided_at": null,
+            "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q-002",
+      "tbd_id": "TBD-140",
+      "question": "Какая максимальная дальность внутреннего и наружного вариантов?",
+      "owner": "Заказчик",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-002-INDOOR", "title": "Максимальная внутренняя дальность", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-001"], "linked_case_ids": ["EXP-M1-002"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-002-OUTDOOR", "title": "Максимальная наружная дальность", "closure_gate": "M6-OUTDOOR-TRR",
+          "linked_requirement_ids": ["SYS-001"], "linked_case_ids": [],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-003",
+      "tbd_id": "TBD-141",
+      "question": "Какая допустимая ошибка дальности, координаты точки и всего здания?",
+      "owner": "Заказчик и метролог",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-003-RANGE", "title": "Допустимая ошибка дальности", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-002"], "linked_case_ids": ["EXP-M2-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-003-POINT", "title": "Допустимая ошибка координаты точки", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-004"], "linked_case_ids": ["VC-SCAN-003"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-003-BUILDING", "title": "Допустимая ошибка всего здания и регистрации", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-026", "SYS-027", "SYS-028"], "linked_case_ids": ["VC-REG-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-004",
+      "tbd_id": "TBD-142",
+      "question": "Какие поверхности, коэффициенты отражения, цвет, глянец, стекло и влажность?",
+      "owner": "Заказчик и метролог",
+      "parent_closure_gate": "M1-TRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-004-M1-SURFACES", "title": "M1-матрица поверхностей и предельных условий", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-019", "SYS-024"], "linked_case_ids": ["EXP-M1-004", "EXP-M2-002"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-004-FULL-ENVELOPE", "title": "Полный эксплуатационный конверт поверхностей", "closure_gate": "M1-TRR",
+          "linked_requirement_ids": ["SYS-019", "SYS-024"], "linked_case_ids": ["EXP-M2-002", "VC-ENV-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-005",
+      "tbd_id": "TBD-143",
+      "question": "Какой диапазон углов падения луча допустим?",
+      "owner": "Системный архитектор",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-005-INCIDENCE", "title": "Диапазон углов падения", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-019", "SYS-024"], "linked_case_ids": ["EXP-M1-004", "EXP-M2-002"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-006",
+      "tbd_id": "TBD-144",
+      "question": "Какие освещённость и спектр солнечной засветки?",
+      "owner": "Оптика и метролог",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-006-ILLUMINATION", "title": "Внутренняя освещённость и спектр", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-019", "SYS-024"], "linked_case_ids": ["EXP-M1-004", "EXP-M2-002"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-006-OUTDOOR", "title": "Наружная засветка и спектр", "closure_gate": "M6-OUTDOOR-TRR",
+          "linked_requirement_ids": ["SYS-019", "SYS-024"], "linked_case_ids": [],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-007",
+      "tbd_id": "TBD-145",
+      "question": "Какие температура, влажность, пыль, ветер, вибрация и транспортировка?",
+      "owner": "Системный архитектор",
+      "parent_closure_gate": "M3-CDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-007-ENVIRONMENT", "title": "Среда, вибрация и транспортировка", "closure_gate": "M3-CDR",
+          "linked_requirement_ids": ["SYS-019", "SYS-034"], "linked_case_ids": ["EXP-M1-006", "VC-ENV-001", "VC-OPS-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-008",
+      "tbd_id": "TBD-146",
+      "question": "Какие поле сканирования, плотность точек и допустимое время полного скана?",
+      "owner": "Заказчик и Systems",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-008-SCAN-PRODUCTIVITY", "title": "Поле, шаг, полнота и время скана", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-029", "SYS-030", "SYS-032", "SYS-033"], "linked_case_ids": ["VC-SCAN-002", "VC-COVERAGE-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-009",
+      "tbd_id": "TBD-147",
+      "question": "Какое допустимое время измерения одной точки?",
+      "owner": "Заказчик и FPGA",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-009-POINT-TIME", "title": "Время одной точки при заданном качестве", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-031"], "linked_case_ids": ["VC-PERF-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-010",
+      "tbd_id": "TBD-148",
+      "question": "Какие масса, габариты, питание и автономность?",
+      "owner": "Заказчик и Systems",
+      "parent_closure_gate": "M3-CDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-010-PHYSICAL-INTEGRATION", "title": "Масса, габариты, питание и автономность", "closure_gate": "M3-CDR",
+          "linked_requirement_ids": ["SYS-034", "SYS-039", "SYS-041"], "linked_case_ids": ["VC-OPS-001", "VC-SAF-002"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-011",
+      "tbd_id": "TBD-149",
+      "question": "Какой бюджет прототипа и целевой стоимости серийного варианта?",
+      "owner": "Заказчик",
+      "parent_closure_gate": "M1-TRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-011-BUDGET", "title": "Бюджет прототипа и серийной стоимости", "closure_gate": "M1-TRR",
+          "linked_requirement_ids": [], "linked_case_ids": [],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-012",
+      "tbd_id": "TBD-150",
+      "question": "Какие приборы, калиброванная база, тахеометр и климатическая камера доступны?",
+      "owner": "Метролог и V&V",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-012-M1-REFERENCE", "title": "Доступная M1 независимая дальномерная база", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-012"], "linked_case_ids": ["EXP-M1-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-012-FACILITIES", "title": "Тахеометр, климатическая и вибрационная база", "closure_gate": "M3-CDR",
+          "linked_requirement_ids": ["SYS-012", "SYS-019"], "linked_case_ids": ["EXP-M1-006", "VC-ENV-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-013",
+      "tbd_id": "TBD-151",
+      "question": "Какие компетенции и трудозатраты команды доступны?",
+      "owner": "Заказчик и Systems",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-013-TEAM", "title": "Компетенции, лица и трудозатраты", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": [], "linked_case_ids": [],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-014",
+      "tbd_id": "TBD-152",
+      "question": "IBM DOORS Classic или DOORS Next?",
+      "owner": "Requirements и Configuration Manager",
+      "parent_closure_gate": "M0-SRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-014-DOORS-PRODUCT", "title": "Целевой продукт DOORS и версия импорта", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": [], "linked_case_ids": [],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-015",
+      "tbd_id": "TBD-153",
+      "question": "Есть ли существующие FPGA, отладочные платы, ADC/TDC и лицензии САПР?",
+      "owner": "FPGA и Systems",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-015-FPGA-RESOURCES", "title": "Доступные FPGA/ADC/TDC и лицензии", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-017"], "linked_case_ids": ["VC-IF-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-016",
+      "tbd_id": "TBD-154",
+      "question": "Требуется ли выгрузка в E57/LAS/PLY или внутренний формат BIM/CAD?",
+      "owner": "Прикладное ПО и заказчик",
+      "parent_closure_gate": "M2-PDR",
+      "aspects": [
+        {
+          "aspect_id": "Q-016-EXPORT-FORMATS", "title": "Форматы обмена и BIM/CAD", "closure_gate": "M2-PDR",
+          "linked_requirement_ids": ["SYS-009", "SYS-010"], "linked_case_ids": ["VC-DATA-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-017",
+      "tbd_id": "TBD-155",
+      "question": "Какая независимая геодезическая основа и точность контрольных точек доступны?",
+      "owner": "Геодезист и метролог",
+      "parent_closure_gate": "M1-TRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-017-M1-REFERENCE", "title": "M1 стратегия независимой геометрической основы", "closure_gate": "M0-SRR",
+          "linked_requirement_ids": ["SYS-012"], "linked_case_ids": ["EXP-M1-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        },
+        {
+          "aspect_id": "Q-017-M5-NETWORK", "title": "M5 геодезическая сеть и check points", "closure_gate": "M5-VALIDATION",
+          "linked_requirement_ids": ["SYS-008", "SYS-028"], "linked_case_ids": ["VC-REG-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    },
+    {
+      "question_id": "Q-018",
+      "tbd_id": "TBD-156",
+      "question": "Допустимы ли наружные испытания, ограждение зоны и наблюдатели?",
+      "owner": "Safety Lead",
+      "parent_closure_gate": "M6-OUTDOOR-TRR",
+      "aspects": [
+        {
+          "aspect_id": "Q-018-OUTDOOR-TRIALS", "title": "Наружные испытания, зона и наблюдатели", "closure_gate": "M6-OUTDOOR-TRR",
+          "linked_requirement_ids": ["SYS-025", "SYS-044"], "linked_case_ids": ["VC-SAF-001"],
+          "decision": {"status": "UNANSWERED", "value": null, "units": null, "applicability": null, "evidence_ids": [], "decided_by": null, "decided_at": null, "independent_review": {"decision": "PENDING", "reviewer_id": null, "reviewed_at": null, "review_reference": null}}
+        }
+      ]
+    }
+  ]
+}

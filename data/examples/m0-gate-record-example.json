@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "gate_id": "M0-SRR",
+  "baseline_commit": null,
+  "gates": [
+    {"gate_id": "G0-01", "status": "PLANNED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-02", "status": "BLOCKED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-03", "status": "PLANNED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-04", "status": "BLOCKED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-05", "status": "PLANNED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-06", "status": "PLANNED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-07", "status": "BLOCKED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-08", "status": "BLOCKED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-09", "status": "PLANNED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []},
+    {"gate_id": "G0-10", "status": "BLOCKED", "preparation_refs": ["docs/00-governance/control-gates.md", "docs/00-governance/m0-input-decisions-and-srr.md"], "evidence_ids": []}
+  ],
+  "overall_decision": "M0_NOT_READY",
+  "m1_entry_authorized": false,
+  "approvals": [],
+  "blocking_issue_ids": ["ISSUE-2", "ISSUE-3"]
+}
