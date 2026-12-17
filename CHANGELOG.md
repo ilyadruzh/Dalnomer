@@ -2,11 +2,26 @@
 
 Проект использует стабильные идентификаторы и семантическое версионирование документной базы до появления первой утверждённой базовой линии.
 
+## 0.5.0-draft — 2026-12-17
+
+### Добавлено по issue #1
+
+- `m1-trr-and-dry-run.md`: исполняемый M1 evidence package для dry-run без лазера, квалификации EXP-M1-001, DOE freeze, TRR, остановки и повторного допуска.
+- `raw-packet-v0.1.json`: canonical packet, sequence/timestamp, полная конфигурация, CRC-32 и SHA-256; 10 synthetic transport/config fault cases.
+- `m1-doe-freeze-v0.1.json`: calibration/check/control роли, acceptance/invalidity, analysis script hash и research-only holdout-анализ без закрытия SYS-002.
+- `trr-result-register-v0.1.json` и `trr-gate-record-v0.1.json`: обязательные процедуры G1-01…G1-10, независимые approvals, cross-check с verification cases и вычисляемый TRR.
+- `tools/m1_evidence.py`, `validate_m1_readiness.py` и 38 новых baseline/mutation tests; всего 68 tests.
+- Защита от synthetic evidence, неполного набора процедур, blocking issues, общего лица на независимых ролях, открытых safety TBD и residual risks.
+
+### Состояние
+
+Программные self-tests и процедуры готовы к review. Аппаратный dry-run, квалифицированная база, действительные result IDs, M0_PASS и TRR_PASS отсутствуют. `M0_NOT_READY`, `TRR_NOT_READY`, `LASER_PERMIT=0`. Issue #1 остаётся открытым.
+
 ## 0.4.0-draft — 2026-12-17
 
 ### Добавлено по issues #6 и #9
 
-- Четыре сценария trade study и 9 one-way perturbations с фактическим пересчётом; разделены метод измерения и make/buy-стратегия.
+- Четыре сценария trade study и 9 one-way perturbations с фактическим пересчётом; разделены метод измерения и make/buy-стратегию.
 - `coordinate-frames-and-transformations.md`: нотация `T_AB`, порядок `R_z(α)R_y(−β)`, encoder zero/sign, boresight, lever arm и station-to-world.
 - M1-CSR перед закупкой и M2-PDR для полной архитектуры и выбора компонентов.
 - Связанные схемы run/station/calibration/environment/reference/registration/point/timebase, 7 синтетических примеров и Data Dictionary/Glossary.
@@ -46,7 +61,7 @@
 - Отдельные процедуры M1/M2/M3/M4, 27 verification cases и 96 связей без изменения существующих ID.
 - `safety-concept-and-truth-table.md`, 20 машинно проверяемых векторов, раздельные NORMAL/SERVICE permit и fail-safe для unknown/stale.
 - `hazards.csv`, `hazard_links.csv` и `hazard-coverage.md`: все HAZ-001…008, 19 связей.
-- Явные raw-to-archive и независимые safety-пути в архитектуре; исправлена двусмысленная формулировка inhibit.
+- Явные raw-to-archive и независимые safety-пути в архитектуре; исправлена двусмысловая формулировка inhibit.
 - Целевой валидатор `validate_srr_safety.py` и mutation tests для фаз, building thresholds, опасностей, семантического покрытия и truth table.
 - `remediation-srr-safety.md` со статусом исправлений и оставшимися блокерами.
 
