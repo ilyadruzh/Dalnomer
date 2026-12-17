@@ -208,6 +208,8 @@ check_data_for_fitting = false
 
 Специальные IDs `M0-SRR`, `M1-TRR-PACKAGE`, `M1-RESIDUAL-RISK-ACCEPTANCE` и `M1-ZONE-AND-DRILL` обозначают gate evidence types, а не новые системные требования и не подменяют verification cases.
 
+Форма M0-SRR evidence и вычисления `M0_PASS` определены в [`../00-governance/m0-input-decisions-and-srr.md`](../00-governance/m0-input-decisions-and-srr.md). G1-01 принимает только действительный M0 baseline и не заменяется M1 evidence package.
+
 ### 7.3. Независимые условия PASS
 
 `computed_decision=PASS` возможен только при одновременном выполнении:

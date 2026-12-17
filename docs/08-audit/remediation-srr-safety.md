@@ -1,6 +1,6 @@
 # Remediation record: приоритетные issues #7 и #5
 
-**Версия:** 0.3-draft  
+**Версия:** 0.4-draft  
 **Дата:** 2026-12-17  
 **Исходный аудит:** `2026-12-17-initial-baseline-audit.md`  
 **Статус:** документационные исправления подготовлены; независимый review и аппаратная верификация не выполнены.
@@ -15,7 +15,7 @@ Issues #7 и #5 не должны закрываться только из-за 
 |---|---|---|---|
 | AUD-C-001 — нет критерия здания | Добавлены SYS-026/027/028; VC-REG-001 принимает RMS 20 мм, max 50 мм и `U_reg(k=2)` на замороженных check points | `system_requirements.csv`, `verification_cases.csv`, `semantic-coverage.md` | Design ready for review; значения TBC и эксперимент не выполнен |
 | AUD-C-002 — неполное покрытие STK | Добавлены SYS-029…044 и STK-013; покрыты FOV, шаг, время, полнота, транспортировка, периодический контроль, электробезопасность, ЭМС и нелазерные риски | 13 STK / 44 SYS; матрица покрытия | Design ready for review; числовые TBD остаются |
-| AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновлённый M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
+| AUD-C-003 — неоднозначные gates | Введены G0/G1, запрет Failed/Blocked/Planned и safety waiver, due-phase правило | `control-gates.md`, обновленный M0–M1 plan | Design ready for review; текущее решение M0_NOT_READY |
 | Фазы SYS-002/VC-SAF/CFG/SCAN | M1-исследования отделены от M2-приёмки; motion M3, CFG и SCAN разделены по фазам | 35 процедур; due-phase validator | Проверено структурно |
 
 ## 3. Issue #5 — Safety/TRR
@@ -35,6 +35,7 @@ python3 tools/validate_srr_safety.py
 python3 tools/validate_metrology_procedures.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m0_inputs.py
 python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
@@ -49,6 +50,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 - 20 truth-table векторов;
 - запрет небезопасной формулировки и универсального `SERVICE_AUTHORIZED`;
 - наличие raw-to-archive и независимых safety-выходов;
+- M0 aspect/source/review/parent-TBD/gate/approval mutations и вычисляемый M0_NOT_READY;
 - M1 sequence/CRC/SHA-256/config faults и запрет TRR без обязательных результатов, approvals и закрытых safety-зависимостей;
 - отклонение намеренно повреждённых truth vector, hazard link, phase, threshold и semantic child;
 - allocations и fault injection с независимой истиной, method-specific процедуры и decision rules (см. `remediation-metrology-procedures.md`).
@@ -58,7 +60,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ## 5. Оставшиеся блокеры
 
 1. **#1:** подготовлен M1 evidence package; аппаратный dry-run, квалификация базы, действительные результаты и TRR остаются открытыми.
-2. **#3:** ответы заказчика и доступная измерительная база.
+2. **#3:** подготовлены машинные aspect decisions, evidence и M0 gate logic; фактические ответы заказчика, источники, reviews и измерительная база остаются открытыми.
 3. **#4:** подготовлены measurand, ковариации, decision rules, allocations и оптические модели; требуется независимый metrology review.
 4. **#6:** подготовлены trade study, coordinate model и data architecture; требуются независимый PDR/data review и фактический component selection.
 5. **#8:** подготовлены method-specific процедуры A/B и fault-injection catalogue; требуются TRR и фактические результаты.

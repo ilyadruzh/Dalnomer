@@ -1,6 +1,6 @@
 # Remediation record: M1 стенд и TRR #1
 
-**Версия:** 0.1-draft  
+**Версия:** 0.2-draft  
 **Дата:** 2026-12-17  
 **Связи:** PR #10, issue #1, DAL-M1-TRR-001  
 **Статус:** программный и процедурный пакет готов к review; аппаратный dry-run, квалификация базы и TRR не выполнены.
@@ -49,6 +49,7 @@ python3 tools/validate_metrology_procedures.py
 python3 tools/validate_trade_study.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m0_inputs.py
 python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
@@ -58,7 +59,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 - 10/10 synthetic raw/transport cases классифицируются; все не-clean faults запрещают release;
 - 12 calibration distances, 10 check distances и 4 control returns проходят synthetic holdout-анализ;
 - 13 JSON Schemas и 10 examples проходят schema validation;
-- 38 новых M1 baseline/mutation tests; всего 68 tests в репозитории;
+- 38 новых M1 baseline/mutation tests; всего 95 tests в репозитории;
 - synthetic полный TRR имеет валидный логический путь, но operational TRR отклоняет его synthetic markers;
 - текущий record согласован с `TRR_NOT_READY` и `laser_permit=false`;
 - текущие зависимости: 12 консервативно safety-critical M1-TRR TBD, 19 Pending residual decisions и 18 рисков без принятого residual решения.
