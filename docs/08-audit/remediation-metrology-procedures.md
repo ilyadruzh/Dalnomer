@@ -34,6 +34,7 @@
 python3 tools/validate_traceability.py
 python3 tools/validate_srr_safety.py
 python3 tools/validate_metrology_procedures.py
+python3 tools/validate_trade_study.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
@@ -43,7 +44,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 
 - 13 STK, 44 SYS, 35 процедур, 18 рисков, 114 связей;
 - 28 allocations и 30 инъекций с независимой истиной;
-- 11 baseline/mutation tests: PASS;
+- 30 baseline/mutation tests: PASS;
 - targeted checks: due-phase, building acceptance, semantic coverage, raw/safety paths, allocations, faults, A/B procedures, covariance и decision rules.
 
 Проверки не подтверждают оптическую дальность, аппаратную реализацию, метрологическую точность или лазерную безопасность.
@@ -53,9 +54,9 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 1. Независимый metrology review #4 и утверждение числовых TBD/TBC.
 2. Исполнение процедур #8 на идентифицированной аппаратуре и получение result IDs.
 3. #3 — ответы заказчика и измерительная база.
-4. #6 — trade study, coordinate model, data architecture и component-selection review.
-5. #9 — полный DOORS/QA, TBD register и общий validator.
-6. #2 — CI после предоставления workflow scope.
+4. #6 — независимый PDR/data review, утверждение бюджетов и фактический component selection.
+5. #9 — независимый DOORS/QA review, пробный DOORS Classic import и CI после предоставления workflow scope.
+6. #2 — GitHub Actions после предоставления workflow scope.
 
 **Текущее состояние: `M0_NOT_READY`; `TRR_NOT_READY`; `LASER_PERMIT=0`.**
 
