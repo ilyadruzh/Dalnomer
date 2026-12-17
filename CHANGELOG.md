@@ -2,6 +2,20 @@
 
 Проект использует стабильные идентификаторы и семантическое версионирование документной базы до появления первой утверждённой базовой линии.
 
+## 0.6.0-draft — 2026-12-17
+
+### Добавлено по issue #3
+
+- `m0-input-decisions-and-srr.md`: правила исходных решений, доказательств, impact analysis и вычисляемого M0/SRR gate.
+- 18 вопросов разделены на 25 аспектов: indoor/outdoor, M1/full envelope, M1/M5 reference и другие самостоятельные сроки закрытия.
+- `m0-question-decisions-v0.1.json`, `m0-evidence-register-v0.1.json` и `m0-gate-record-v0.1.json`: applicability, source types, dual independent reviews, parent TBD и шесть раздельных approvals.
+- `tools/m0_inputs.py`, `validate_m0_inputs.py` и 27 новых baseline/mutation tests; всего 95 tests и 8 валидаторов.
+- Запрет placeholders, SIM/synthetic evidence, закрытия родительского TBD с открытым аспектом и M0_PASS без полного G0 evidence.
+
+### Состояние
+
+Все 25 аспектов остаются UNANSWERED, evidence register пуст, вычислено 19 blockers. `M0_NOT_READY`, `M1_ENTRY_AUTHORIZED=0`, `TRR_NOT_READY`, `LASER_PERMIT=0`. Issue #3 остаётся открытым.
+
 ## 0.5.0-draft — 2026-12-17
 
 ### Добавлено по issue #1

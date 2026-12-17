@@ -5,8 +5,8 @@
 ## 1. Текущий статус
 
 **Этап:** M0 — требования, ConOps, безопасность и измерительная база.  
-**Версия базы:** 0.5.0-draft, 2026-12-17.  
-**Статус:** `M0_NOT_READY`; `TRR_NOT_READY`; `LASER_PERMIT=0`. Оборудование не собрано, испытания не проводились, метрологические характеристики не подтверждены.
+**Версия базы:** 0.6.0-draft, 2026-12-17.  
+**Статус:** `M0_NOT_READY`; `M1_ENTRY_AUTHORIZED=0`; `TRR_NOT_READY`; `LASER_PERMIT=0`. Оборудование не собрано, испытания не проводились, метрологические характеристики не подтверждены.
 
 Предлагаемая цель первого прототипа — участок помещения или фасада на дальности до 20 м с проверкой ошибки на независимых контрольных точках. Числовые цели являются предметом анализа осуществимости, а не заявленными параметрами изделия.
 
@@ -33,7 +33,7 @@
 
 ## 4. Структура репозитория
 
-- [`docs/00-governance/`](docs/00-governance/) — Charter, допущения, вопросы, стандарты, [`control-gates.md`](docs/00-governance/control-gates.md), [`pdr-and-component-selection.md`](docs/00-governance/pdr-and-component-selection.md) и [`glossary.md`](docs/00-governance/glossary.md).
+- [`docs/00-governance/`](docs/00-governance/) — Charter, допущения, вопросы, стандарты, [`m0-input-decisions-and-srr.md`](docs/00-governance/m0-input-decisions-and-srr.md), [`control-gates.md`](docs/00-governance/control-gates.md), [`pdr-and-component-selection.md`](docs/00-governance/pdr-and-component-selection.md) и [`glossary.md`](docs/00-governance/glossary.md).
 - [`docs/01-conops/conops.md`](docs/01-conops/conops.md) — концепция эксплуатации и сценарии.
 - [`docs/02-architecture/`](docs/02-architecture/) — trade study, архитектура, ADR и [`coordinate-frames-and-transformations.md`](docs/02-architecture/coordinate-frames-and-transformations.md).
 - [`docs/03-budgets/`](docs/03-budgets/) — бюджет ошибок, [`measurement-uncertainty-plan.md`](docs/03-budgets/measurement-uncertainty-plan.md) и [`engineering-allocations.md`](docs/03-budgets/engineering-allocations.md).
@@ -41,12 +41,13 @@
 - [`docs/05-doors/doors-classic-model.md`](docs/05-doors/doors-classic-model.md) — модель IBM Rational DOORS Classic.
 - [`docs/06-verification/`](docs/06-verification/) — M0–M1, DOE и independent truth, процедуры A/B, fault-injection catalogue, [`m1-trr-and-dry-run.md`](docs/06-verification/m1-trr-and-dry-run.md) и [`data-dictionary.md`](docs/06-verification/data-dictionary.md).
 - [`docs/07-safety/`](docs/07-safety/) — опасности, риски, [`safety-concept-and-truth-table.md`](docs/07-safety/safety-concept-and-truth-table.md) и [`hazard-coverage.md`](docs/07-safety/hazard-coverage.md).
-- [`docs/08-audit/`](docs/08-audit/) — независимый аудит, [`remediation-srr-safety.md`](docs/08-audit/remediation-srr-safety.md), [`remediation-metrology-procedures.md`](docs/08-audit/remediation-metrology-procedures.md), [`remediation-pdr-doors.md`](docs/08-audit/remediation-pdr-doors.md) и [`remediation-m1-trr.md`](docs/08-audit/remediation-m1-trr.md).
+- [`docs/08-audit/`](docs/08-audit/) — независимый аудит, [`remediation-srr-safety.md`](docs/08-audit/remediation-srr-safety.md), [`remediation-metrology-procedures.md`](docs/08-audit/remediation-metrology-procedures.md), [`remediation-pdr-doors.md`](docs/08-audit/remediation-pdr-doors.md), [`remediation-m1-trr.md`](docs/08-audit/remediation-m1-trr.md) и [`remediation-m0-inputs.md`](docs/08-audit/remediation-m0-inputs.md).
 - [`doors/csv/`](doors/csv/) — таблицы для подготовки импорта в DOORS; **база DOORS здесь не создана**.
 - [`data/schemas/`](data/schemas/) — run/station/calibration/environment/reference/registration/point/timebase, raw packet, DOE freeze и TRR evidence схемы; synthetic примеры находятся в [`data/examples/`](data/examples/).
 - [`data/safety/safety-truth-table.csv`](data/safety/safety-truth-table.csv) — 20 машинно проверяемых safety-векторов.
 - [`data/trr/result-register.json`](data/trr/result-register.json) — фактические результаты для TRR; сейчас пуст.
-- [`tools/validate_traceability.py`](tools/validate_traceability.py), [`validate_srr_safety.py`](tools/validate_srr_safety.py), [`validate_metrology_procedures.py`](tools/validate_metrology_procedures.py), [`validate_trade_study.py`](tools/validate_trade_study.py), [`validate_data_schemas.py`](tools/validate_data_schemas.py), [`validate_coordinate_model.py`](tools/validate_coordinate_model.py) и [`validate_m1_readiness.py`](tools/validate_m1_readiness.py) — структурные, SRR/Safety, metrology, trade, data/schema и M1 evidence-проверки.
+- [`data/m0/question-decisions.json`](data/m0/question-decisions.json) и [`data/m0/evidence-register.json`](data/m0/evidence-register.json) — 25 UNANSWERED aspects и пустой evidence register исходных решений M0.
+- [`tools/validate_traceability.py`](tools/validate_traceability.py), [`validate_srr_safety.py`](tools/validate_srr_safety.py), [`validate_metrology_procedures.py`](tools/validate_metrology_procedures.py), [`validate_trade_study.py`](tools/validate_trade_study.py), [`validate_data_schemas.py`](tools/validate_data_schemas.py), [`validate_coordinate_model.py`](tools/validate_coordinate_model.py), [`validate_m0_inputs.py`](tools/validate_m0_inputs.py) и [`validate_m1_readiness.py`](tools/validate_m1_readiness.py) — структурные, M0/SRR, M1, Safety, metrology, trade и data/schema-проверки.
 
 ## 5. Проверка базы
 
@@ -57,6 +58,7 @@ python3 tools/validate_metrology_procedures.py
 python3 tools/validate_trade_study.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m0_inputs.py
 python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
