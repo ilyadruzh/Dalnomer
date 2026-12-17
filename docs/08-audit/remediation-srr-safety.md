@@ -1,6 +1,6 @@
 # Remediation record: приоритетные issues #7 и #5
 
-**Версия:** 0.2-draft  
+**Версия:** 0.3-draft  
 **Дата:** 2026-12-17  
 **Исходный аудит:** `2026-12-17-initial-baseline-audit.md`  
 **Статус:** документационные исправления подготовлены; независимый review и аппаратная верификация не выполнены.
@@ -35,6 +35,7 @@ python3 tools/validate_srr_safety.py
 python3 tools/validate_metrology_procedures.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
 
@@ -48,6 +49,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 - 20 truth-table векторов;
 - запрет небезопасной формулировки и универсального `SERVICE_AUTHORIZED`;
 - наличие raw-to-archive и независимых safety-выходов;
+- M1 sequence/CRC/SHA-256/config faults и запрет TRR без обязательных результатов, approvals и закрытых safety-зависимостей;
 - отклонение намеренно повреждённых truth vector, hazard link, phase, threshold и semantic child;
 - allocations и fault injection с независимой истиной, method-specific процедуры и decision rules (см. `remediation-metrology-procedures.md`).
 
@@ -55,13 +57,14 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 
 ## 5. Оставшиеся блокеры
 
-1. **#3:** ответы заказчика и доступная измерительная база.
-2. **#4:** подготовлены measurand, ковариации, decision rules, allocations и оптические модели; требуется независимый metrology review.
-3. **#6:** trade study, coordinate model, data architecture и PDR/component selection.
-4. **#8:** подготовлены method-specific процедуры A/B и fault-injection catalogue; требуются TRR и фактические результаты.
-5. **#9:** TBD register, полный DOORS/QA и ложные PASS общего валидатора.
-6. **#2:** GitHub Actions после предоставления workflow scope.
-7. Назначение независимых рецензентов, CCB и Safety Lead.
+1. **#1:** подготовлен M1 evidence package; аппаратный dry-run, квалификация базы, действительные результаты и TRR остаются открытыми.
+2. **#3:** ответы заказчика и доступная измерительная база.
+3. **#4:** подготовлены measurand, ковариации, decision rules, allocations и оптические модели; требуется независимый metrology review.
+4. **#6:** подготовлены trade study, coordinate model и data architecture; требуются независимый PDR/data review и фактический component selection.
+5. **#8:** подготовлены method-specific процедуры A/B и fault-injection catalogue; требуются TRR и фактические результаты.
+6. **#9:** подготовлены TBD register и DOORS/QA validators; требуются пробный import и независимый review.
+7. **#2:** GitHub Actions после предоставления workflow scope.
+8. Назначение независимых рецензентов, CCB и Safety Lead.
 
 Следовательно, после данного remediation остаются `M0_NOT_READY`, `TRR_NOT_READY`, `LASER_PERMIT=0`.
 

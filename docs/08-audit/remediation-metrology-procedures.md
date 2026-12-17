@@ -1,6 +1,6 @@
 # Remediation record: Metrology #4 и Procedures #8
 
-**Версия:** 0.3-draft  
+**Версия:** 0.4-draft  
 **Дата:** 2026-12-17  
 **Связи:** PR #10, issues #4 и #8  
 **Статус:** документация, модель и логические тесты готовы к review; экспериментальные и HIL результаты отсутствуют.
@@ -37,6 +37,7 @@ python3 tools/validate_metrology_procedures.py
 python3 tools/validate_trade_study.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
 
@@ -44,7 +45,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 
 - 13 STK, 44 SYS, 35 процедур, 18 рисков, 114 связей;
 - 28 allocations и 30 инъекций с независимой истиной;
-- 30 baseline/mutation tests: PASS;
+- 68 baseline/mutation tests: PASS;
 - targeted checks: due-phase, building acceptance, semantic coverage, raw/safety paths, allocations, faults, A/B procedures, covariance и decision rules.
 
 Проверки не подтверждают оптическую дальность, аппаратную реализацию, метрологическую точность или лазерную безопасность.

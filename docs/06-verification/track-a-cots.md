@@ -1,7 +1,7 @@
 # Дорожка A: исполняемые процедуры готового дальномерного модуля
 
 **ID:** DAL-PROC-A-001  
-**Версия:** 0.3-draft, 2026-12-17  
+**Версия:** 0.4-draft, 2026-12-17  
 **Связи:** issue #8, EXP-A-M1-001/002, EXP-A-M2-001  
 **Статус:** процедуры для TRR; результаты отсутствуют.
 
@@ -35,7 +35,7 @@
 
 ### 2.3. Выполнение
 
-1. Сохранить vendor/config dump, firmware, регистры и все поля потока.
+1. Сохранить vendor/config dump, firmware, регистры и все поля потока; адаптировать их к `data/schemas/raw-packet-v0.1.json` без молчаливого присвоения неизвестным полям значений по умолчанию.
 2. Выполнить 100 запусков с известными trigger markers; измерить latency и jitter от trigger до response/timestamp.
 3. Выполнить FI-012…FI-016: drop, CRC corruption, duplicate, reorder и raw hash mismatch.
 4. Выполнить FI-017/FI-018: несовместимая конфигурация и выход за область.
@@ -59,7 +59,7 @@
 
 ### 3.2. DOE
 
-Calibration/check расстояния и условия — по `ground-truth-and-data.md` (DAL-DOE-001). Не менее 30 повторов после пилота. Порядок: ascending, descending, randomized blocks с контрольными возвратами.
+Calibration/check расстояния и условия — по `ground-truth-and-data.md` (DAL-DOE-001) и утверждённому `m1-doe-freeze-v0.1.json` manifest. Не менее 30 повторов после пилота. Порядок: ascending, descending, randomized blocks с контрольными возвратами. Synthetic manifest не заменяет APPROVED EXP DOE.
 
 ### 3.3. Обработка
 

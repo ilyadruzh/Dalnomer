@@ -1,6 +1,6 @@
 # Remediation record: PDR #6 и DOORS/QA #9
 
-**Версия:** 0.4-draft  
+**Версия:** 0.5-draft  
 **Дата:** 2026-12-17  
 **Связи:** PR #10, issues #6 и #9  
 **Статус:** архитектура, схемы и проверки готовы к review; аппаратные и метрологические результаты отсутствуют.
@@ -11,7 +11,7 @@
 |---|---|---|---|
 | AUD-M-004 — субъективная trade matrix | Четыре сценария и 9 one-way perturbations с фактическим пересчётом; разделены метод и make/buy | `trade-study.md`, `trade_study_scenarios.csv`, `trade_study_sensitivity.csv` | Компонентные бюджеты и M1-данные |
 | AUD-M-005 — неоднозначные СК | Нотация `T_AB`, `R_z(α)R_y(−β)`, encoder zero/sign, boresight, lever arm, station-to-world и примеры | `coordinate-frames-and-transformations.md`, `validate_coordinate_model.py` | Проверка на реальной механике и калибровка |
-| AUD-M-007 — нет модели данных | 8 связанных схем плюс существующая point v0.1, 7 примеров, Data Dictionary и Glossary | `data/schemas`, `data/examples`, `data-dictionary.md`, `glossary.md` | Реальные run/station records и независимый review |
+| AUD-M-007 — нет модели данных | 13 связанных схем, 10 примеров, Data Dictionary и Glossary; добавлены raw packet, DOE freeze и TRR evidence | `data/schemas`, `data/examples`, `data-dictionary.md`, `glossary.md` | Реальные run/station records и независимый review |
 | AUD-M-012 — PDR и закупка | M1-CSR перед dev kit, M2-PDR для архитектуры, make/buy/rent/outsource и gate record | `pdr-and-component-selection.md` | Утверждение бюджетов и фактическая закупка |
 
 ## 2. Issue #9 — DOORS/QA
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | AUD-M-001 — TBD не управляются | 156 записей с owner, gate, closure evidence, status и полным покрытием всех CSV-вхождений | `tbd_register.csv` и validator | Закрытие значений по фактическим данным |
 | AUD-M-002 — несовместимая модель | Расширенный словарь `type`; разделены `verification_ids` и `child_requirement_ids`; approval/implementation/execution разделены | `doors-classic-model.md`, нормализованные CSV | Импорт в пробную базу DOORS Classic |
-| AUD-M-003 — ложные PASS | Полная проверка enums, phases, results, risks, TBD, schemas и 30 baseline/mutation tests | `validate_traceability.py`, `validate_data_schemas.py`, `validate_coordinate_model.py` | CI после workflow scope и независимый review |
+| AUD-M-003 — ложные PASS | Полная проверка enums, phases, results, risks, TBD, schemas и 68 baseline/mutation tests | `validate_traceability.py`, `validate_data_schemas.py`, `validate_coordinate_model.py` | CI после workflow scope и независимый review |
 
 ## 3. Проверки
 
@@ -31,6 +31,7 @@ python3 tools/validate_metrology_procedures.py
 python3 tools/validate_trade_study.py
 python3 tools/validate_data_schemas.py
 python3 tools/validate_coordinate_model.py
+python3 tools/validate_m1_readiness.py
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
 
@@ -39,8 +40,8 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 - 13 STK, 44 SYS, 35 процедур, 18 рисков, 114 связей;
 - 28 allocations и 30 инъекций;
 - 156 TBD/TBC записей: 130 OPEN_TBD, 22 OPEN_TBC, 4 OPEN_MIXED;
-- 30 baseline/mutation tests: пустые таблицы, неверный тип, Passed без результата, Deleted link, uncovered TBD, неверный риск-рейтинг и ранняя фаза отклоняются;
-- JSON Schema meta-validation и `$ref`: 9 схем, 7 примеров;
+- 68 baseline/mutation tests: пустые таблицы, неверный тип, Passed без результата, Deleted link, uncovered TBD, неверный риск-рейтинг и ранняя фаза отклоняются;
+- JSON Schema meta-validation и `$ref`: 13 схем, 10 примеров;
 - registration/check separation, quaternion normalization и coordinate rotation examples: PASS.
 
 Проверки не подтверждают аппаратную реализацию, оптическую дальность, лазерную безопасность или метрологическую точность.

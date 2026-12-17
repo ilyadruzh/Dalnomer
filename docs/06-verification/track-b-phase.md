@@ -1,7 +1,7 @@
 # Дорожка B: исполняемые процедуры многочастотного фазового тракта
 
 **ID:** DAL-PROC-B-001  
-**Версия:** 0.3-draft, 2026-12-17  
+**Версия:** 0.4-draft, 2026-12-17  
 **Связи:** issue #8, EXP-B-M1-001/002/003, EXP-B-M2-001, EXP-B-HIL-001  
 **Статус:** процедуры для TRR; аппаратура и результаты отсутствуют.
 
@@ -10,7 +10,7 @@
 1. Частоты 5, 10 и 100 МГц — предлагаемый набор `TBC`, а не выбранная аппаратная конфигурация.
 2. До выбора FPGA/ADC/TDC фиксируются диапазоны, sampling, Q-formats, jitter, fixed-point и optical/SNR budgets.
 3. AEL и independent interlock предшествуют оптическим измерениям. Электронные эквиваленты и delay injection используются до разрешённого optical TRR.
-4. Каждая серия содержит `track=B`, clock/modulation configuration, FPGA/bitstream, калибровку и raw hash.
+4. Каждая серия содержит `track=B`, clock/modulation configuration, FPGA/bitstream, калибровку и raw hash; транспортный конверт и sequence/CRC проверяются по `data/schemas/raw-packet-v0.1.json`.
 5. Результаты A не используются для калибровки B.
 
 ## 2. EXP-B-M1-001 — тактирование, jitter и фазовый шум
